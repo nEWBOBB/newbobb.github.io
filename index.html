@@ -8,11 +8,10 @@
 	<meta name="description"
 		content="Newbobb Lab: interaktive Experimente zum Verstehen von Feuer, Schall, Licht, Schwerkraft, Strom, Telefon, Radio, Fernsehen, Internet und KI, Gitarre und Klavier lernen, dazu audio-reaktive Visuals und ein Schwarzes Loch im Browser." />
 	<meta name="theme-color" content="#07070a" />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
-		rel="stylesheet" />
+	<link rel="stylesheet" href="assets/fonts/space-grotesk.css" />
+	<link rel="stylesheet" href="assets/fonts/syne.css" />
+	<link rel="stylesheet" href="assets/fonts/instrument-serif.css" />
+	<link rel="stylesheet" href="assets/fonts/jetbrains-mono.css" />
 	<link rel="stylesheet" href="./assets/hub.css" />
 	<link rel="stylesheet" href="./assets/hub-art.css" />
 </head>
@@ -418,7 +417,7 @@
 			</div>
 			<div class="grid" id="grid">
 				<!-- Audio & Visuals -->
-				<a class="card reveal" data-cat="audio" href="./visualizer-x/" style="--h: 285">
+				<a class="card reveal" data-cat="audio" href="./archiv/visualizer-x/" style="--h: 285">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>3D-Szenen</span></div>
@@ -426,7 +425,7 @@
 						<p>Drop your beat: Warp-Tunnel, Terrain und Core reagieren live auf deinen Track.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./audio-masterpiece/" style="--h: 20">
+				<a class="card reveal" data-cat="audio" href="./archiv/audio-masterpiece/" style="--h: 20">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>Timeline</span></div>
@@ -434,7 +433,7 @@
 						<p>20 Szenen, Cues auf der Zeitleiste, weiche Übergänge, alles in Echtzeit.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./audio-director/" style="--h: 350">
+				<a class="card reveal" data-cat="audio" href="./archiv/audio-director/" style="--h: 350">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>Video-Export</span></div>
@@ -442,7 +441,7 @@
 						<p>Track hochladen, Szenen inszenieren und als Video mit Ton exportieren.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./audio-cosmos/" style="--h: 220">
+				<a class="card reveal" data-cat="audio" href="./archiv/audio-cosmos/" style="--h: 220">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>10 Szenen</span></div>
@@ -450,7 +449,7 @@
 						<p>Ein Szenen-Labor, das auf Bass, Mitten, Höhen und Gesamtenergie hört.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./audio-morph/" style="--h: 160">
+				<a class="card reveal" data-cat="audio" href="./archiv/audio-morph/" style="--h: 160">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>Morphing</span></div>
@@ -458,7 +457,7 @@
 						<p>Formen, die sich mit dem Sound verwandeln.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./visualizer-liquid/" style="--h: 200">
+				<a class="card reveal" data-cat="audio" href="./archiv/liquid-chrome/" style="--h: 200">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>Chrome</span></div>
@@ -466,7 +465,7 @@
 						<p>Flüssiges Metall, das zur Musik pulsiert.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./visualizer/" style="--h: 40">
+				<a class="card reveal" data-cat="audio" href="./archiv/audio-reaktor/" style="--h: 40">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>Klassiker</span></div>
@@ -474,7 +473,7 @@
 						<p>Der erste Visualizer: MP3 oder WAV wählen und zusehen.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="audio" href="./audio/" style="--h: 310">
+				<a class="card reveal" data-cat="audio" href="./archiv/pulse-room/" style="--h: 310">
 					<div class="thumb thumb--audio"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Audio</span><span>Neon</span></div>
@@ -665,7 +664,7 @@
 						<p>Ein raygetracetes Schwarzes Loch mit Gravitationslinse und Zeitdilatation.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="lab" href="./ts/" style="--h: 190">
+				<a class="card reveal" data-cat="lab" href="./archiv/signal-field/" style="--h: 190">
 					<div class="thumb thumb--lab"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Canvas</span><span>Partikel</span></div>
@@ -673,7 +672,7 @@
 						<p>Ein interaktives Partikel-Feld, das deiner Maus oder deinem Finger folgt.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="lab" href="./vierte/" style="--h: 95">
+				<a class="card reveal" data-cat="lab" href="./archiv/kinetik/" style="--h: 95">
 					<div class="thumb thumb--lab"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Motion</span><span>Grid</span></div>
@@ -681,7 +680,7 @@
 						<p>Bewegung, die du steuerst: Elemente ordnen sich per Klick neu an.</p>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="lab" href="./dritte/" style="--h: 330">
+				<a class="card reveal" data-cat="lab" href="./archiv/galerie-der-wege/" style="--h: 330">
 					<div class="thumb thumb--lab"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Multi-Page</span><span>4 Seiten</span></div>
@@ -690,7 +689,7 @@
 						<div class="sublinks"><span>Story</span><span>Labor</span><span>Kontakt</span></div>
 					</div>
 				</a>
-				<a class="card reveal" data-cat="lab" href="./andereseite/" style="--h: 255">
+				<a class="card reveal" data-cat="lab" href="./archiv/signal-im-nebel/" style="--h: 255">
 					<div class="thumb thumb--lab"></div>
 					<div class="card-body">
 						<div class="card-meta"><span>Editorial</span><span>Nebel</span></div>

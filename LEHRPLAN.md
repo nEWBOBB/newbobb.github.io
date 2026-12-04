@@ -307,8 +307,11 @@ Zuordnung zu den Fächern steht in `assets/fach.js` (`FACH_PROJEKTE`).
   Lernstoff: Module, Einstufung und Katalog liegen als Text in `content/` (Format in `content/README.md`),
   das Hands-on-Repo mit CI-Prüfung in `uebungs-repos/`. Neue Module brauchen nur eine Datei in
   `content/module/` und einen Eintrag in `content/katalog.json`.
-- **Audio und Visuals, Experimente:** `ereignishorizont/`, `visualizer*/`, `audio*/` und andere, ohne Bezug
-  zum Lehrplan.
+- **Ereignishorizont** `ereignishorizont/`: ein Schwarzes Loch in WebGL, als Vertiefung bei Physik verlinkt.
+- **Archiv** `archiv/`: Audio-Visuals und Design-Experimente ohne Bezug zum Lehrplan. Jeder Ordner heißt wie
+  seine Kachel im Hub: `visualizer-x/`, `audio-masterpiece/`, `audio-director/`, `audio-cosmos/`,
+  `audio-morph/`, `liquid-chrome/`, `audio-reaktor/`, `pulse-room/`, `signal-field/`, `kinetik/`,
+  `galerie-der-wege/`, `signal-im-nebel/`. `archiv/index.html` leitet zum Archiv-Abschnitt im Hub weiter.
 
 ---
 
@@ -323,11 +326,15 @@ Zuordnung zu den Fächern steht in `assets/fach.js` (`FACH_PROJEKTE`).
      mit sofortiger Rückmeldung.
    - Fortschritt in `localStorage` (immer in `try/catch`), ein Lernpfad oder eine Karte, die zeigt, wo man steht.
    - Jede Stufe benutzt nur, was davor kam. Querverweise auf andere Fächer sind gut („wie in Mathe, Stufe 6“).
-4. **Hub pflegen:** Eintrag in `index.html` (Kachel im Abschnitt Fächer) aktualisieren. Wenn das Fach nicht
+4. **Schriften selbst hosten:** keine Links zu `fonts.googleapis.com`. Jede Schrift hat in `assets/fonts/`
+   eine eigene CSS-Datei (`assets/fonts/<schrift>.css`) mit den WOFF2-Dateien daneben; die Seite bindet nur die
+   Schriften ein, die sie nutzt. Für eine neue Schrift die WOFF2-Dateien (latin und latin-ext) dort ablegen und
+   eine passende CSS-Datei nach dem Muster der anderen anlegen.
+5. **Hub pflegen:** Eintrag in `index.html` (Kachel im Abschnitt Fächer) aktualisieren. Wenn das Fach nicht
    mehr `assets/fach.js` nutzt, bleibt es trotzdem in `FAECHER`, damit die anderen Fachseiten es verlinken.
-5. **Testen** mit Playwright bei 360 px und Desktop-Breite: keine Konsolenfehler, kein waagerechtes Scrollen,
+6. **Testen** mit Playwright bei 360 px und Desktop-Breite: keine Konsolenfehler, kein waagerechtes Scrollen,
    Prüfaufgaben einmal durchspielen, Screenshots ansehen.
-6. **Diesen Plan aktualisieren:** Status, „Was schon besteht“ und was anders gemacht wurde als geplant.
+7. **Diesen Plan aktualisieren:** Status, „Was schon besteht“ und was anders gemacht wurde als geplant.
 
 ### Bauprotokoll
 
@@ -342,3 +349,4 @@ Zuordnung zu den Fächern steht in `assets/fach.js` (`FACH_PROJEKTE`).
 | Nov. 2026 | Der Marktbote Mikroökonomie, 14 Ausgaben | Zeitungs-Stil, Dateien `economics/zeitung.css`, `zeitung.js` (Spielstand, Zeichenhelfer `Z` mit Schraffur, `achsen`, Bausteine für Regler, Kassenbuch, Auswahl, Eilmeldung), `ausgaben-a/b/c.js`. Eine Ausgabe ist ein Objekt mit `rubrik`, `titel`, `kurz`, `frage`, `szene`, `spiel(api)`, `schlagzeile`, `artikel`, `merke`, `formel` und `quiz`; `api.eil(titel, text)` setzt die Eilmeldung, `api.fertig(taler, text)` rechnet ab und öffnet den Leitartikel. Die Seite nutzt `assets/fach.js` nicht mehr. |
 | Nov. 2026 | Die Platine Informatik, 17 Bausteine | Platinen-Stil, Dateien `computers/platine.css`, `platine.js` (Spielstand, Schalter, Regler, Aufträge, `steckbrett` mit Drähten und `tafel` als Wahrheitstafel), `stufen-a/b/c.js`. Ein Baustein ist ein Objekt mit `id`, `zone`, `name`, `kurz`, `frage`, `bau(api)`, `warum`, `merke`, `quiz` und optional `blatt`, `mehr`; `api.fertig(text)` öffnet Datenblatt und Prüfung, `api.spaeter`, `api.takt` und `api.raeume` räumen Zeitgeber beim Seitenwechsel auf. Die Seite nutzt `assets/fach.js` nicht mehr. Der kaputte Deploy-Workflow `pages.yml` ist gelöscht. |
 | Nov. 2026 | Der Baukasten Chemie, 16 Stufen | Plakat-Stil, Dateien `chemistry/baukasten.css`, `baukasten.js` (Spielstand, Kugeln `kugel`, `mol`, `ball`, Bedienteile `regler`, `wahl`, `zaehler`, `leinwand` und der `stecker` für Moleküle), `stufen-a/b/c.js`. Eine Stufe ist ein Objekt mit `g` (Abschnitt 1 bis 4), `titel`, `kachel`, `frage`, `bau(api)`, `warum`, `merke`, `quiz` und optional `formel`, `mehr`; `api.auftraege(texte, schluss)` liefert `ab(n)` zum Abhaken und ruft am Ende `api.fertig`, `api.tipp` stellt eine Vorhersage, `api.sag` schreibt die Rückmeldung, `api.takt` und `api.spaeter` räumen beim Seitenwechsel auf. Die Seite nutzt `assets/fach.js` nicht mehr, `chemistry.js` ist gelöscht. |
+| Dez. 2026 | Aufgeräumt: Archiv und eigene Schriften | Zwölf Experiment-Ordner (`audio*`, `visualizer*`, `ts`, `vierte`, `dritte`, `andereseite`) liegen jetzt unter `archiv/` und heißen wie ihre Kachel. Alte Adressen wie `/vierte/` gibt es nicht mehr. Alle Google-Fonts-Links sind ersetzt durch selbst gehostete Schriften in `assets/fonts/` (eine CSS-Datei pro Schrift, nur latin und latin-ext). Die Seite stellt damit keine Anfragen mehr an Google. |
