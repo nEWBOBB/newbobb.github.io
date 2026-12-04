@@ -203,9 +203,14 @@ function onWindowResize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
 
+const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 function animate() {
   animationId = requestAnimationFrame(animate);
   
+  // Bewegung reduzieren: Ohne Musik dreht und pulsiert nichts von allein.
+  const still = ruhig.matches && !isPlaying;
+  controls.autoRotate = !still;
   controls.update();
   
   let bass = 0;
@@ -243,7 +248,7 @@ function animate() {
     updateParticles(bass, mid, treble, dataArray);
   } else {
     // Idle Animation
-    pulseIdle();
+    if (!still) pulseIdle();
   }
 
   renderer.render(scene, camera);

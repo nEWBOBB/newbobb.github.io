@@ -73,6 +73,8 @@ let lights = [];
 let audioContext, analyser, dataArray, source;
 let isPlaying = false;
 let time = 0;
+// Bewegung reduzieren: Die Kugel steht still, bis Musik läuft.
+const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // UI
 const fileInput = document.getElementById('audio-upload');
@@ -219,6 +221,11 @@ playPauseBtn.addEventListener('click', () => {
 
 function animate() {
 	requestAnimationFrame(animate);
+
+	if (ruhig.matches && !isPlaying) {
+		composer.render();
+		return;
+	}
 
 	time += 0.005;
 

@@ -138,6 +138,10 @@ function onWindowResize() {
 	sceneManager.resize();
 }
 
+const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+let uhr = 0;
+let ersterFrame = false;
+
 function animate(time) {
 	requestAnimationFrame(animate);
 
@@ -148,7 +152,16 @@ function animate(time) {
 	const safeDt = Math.min(dt, 0.1);
 
 	audioProcessor.update();
-	sceneManager.update(safeDt, time / 1000);
+	// Bewegung reduzieren: Ohne Musik bleibt die Szene stehen.
+	const still = ruhig.matches && !audioProcessor.isPlaying;
+	if (!still || !ersterFrame) {
+		uhr += still ? 0 : safeDt;
+		sceneManager.update(safeDt, uhr);
+		ersterFrame = true;
+	} else {
+		// Die Szenen drehen pro Bild um feste Werte, also nur zeichnen, nicht weiterrechnen.
+		sceneManager.composer.render();
+	}
 
 	// Auto-Scene Rotation Logic & Progress Pulse
 	if (audioProcessor.isPlaying) {
