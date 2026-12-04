@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title>Mathe-Heft — Newbobb Lab</title>
 	<meta name="description"
-		content="Mathe von A bis Z in 15 Stufen zum Knobeln: Stellenwert, Brüche, negative Zahlen, Gleichungen, Funktionen, Potenzen, Logarithmus, Pythagoras, Sinus, Wahrscheinlichkeit, Statistik, Ableitung, Integral und Matrizen." />
+		content="Mathe von A bis Z in 23 Stufen zum Knobeln: von Stellenwert, Brüchen und Gleichungen über Ableitung, Integral und Matrizen bis zur Mathe für KI mit Skalarprodukt, SVD, Backpropagation, Gradientenabstieg, Bayes und Entropie." />
 	<meta name="theme-color" content="#fbf8ef" />
 	<link rel="stylesheet" href="../assets/fonts/caveat.css" />
 	<link rel="stylesheet" href="../assets/fonts/source-serif-4.css" />
@@ -18,7 +18,7 @@
 	<a class="skip" href="#pfad">Zum Lernpfad springen</a>
 	<header class="top">
 		<a class="home" href="../#faecher">newbobb <span>/ Mathe-Heft</span></a>
-		<p class="meter" aria-label="Gelöste Stufen"><span>0 / 15</span><i aria-hidden="true"><b></b></i></p>
+		<p class="meter" aria-label="Gelöste Stufen"><span>0 / 23</span><i aria-hidden="true"><b></b></i></p>
 	</header>
 
 	<main>
@@ -26,7 +26,7 @@
 			<div class="label"><small>Fach 01 · Stufe 1 der Leiter</small><b>Mathe-Heft</b></div>
 			<h1>Mathe von A bis Z,<br />zum Selbst-Herausfinden.</h1>
 			<p class="lede">Mathe ist die unterste Stufe der Leiter: Physik, Chemie und Informatik sind in ihr geschrieben.
-				In diesem Heft gehst du in <mark>15 Stufen</mark> vom Zählen bis zu Ableitung, Integral und Matrizen. Jede
+				In vier Heften gehst du in <mark>23 Stufen</mark> vom Zählen über Ableitung, Integral und Matrizen bis zu der Mathe, mit der Sprachmodelle lernen. Jede
 				Stufe benutzt nur, was du davor gelernt hast.</p>
 			<ol class="howto">
 				<li><b>Rätsel lesen.</b> Jede Stufe beginnt mit einer Frage, die du noch nicht beantworten kannst.</li>
@@ -623,6 +623,373 @@
 			</div>
 		</section>
 
+		<!-- ================= Heft 4 ================= -->
+		<p class="heft-break"><span>Heft 4 · Mathe für KI</span></p>
+
+		<section class="stufe" id="s16" data-n="16" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">16</span>
+				<div><small>Lineare Algebra · Skalarprodukt und Normen</small>
+					<h2>Wie ähnlich sind zwei Pfeile?</h2>
+				</div>
+			</div>
+			<p class="raetsel">Eine Suchmaschine soll merken, dass „Hund“ und „Welpe“ fast dasselbe meinen. Wie misst ein
+				Computer, ob zwei Bedeutungen ähnlich sind?</p>
+			<p>In Stufe 15 waren Vektoren Pfeile. Sprachmodelle machen aus jedem Wort einen solchen Pfeil, nur mit Hunderten
+				Richtungen statt zwei. Zieh die beiden Pfeilspitzen. Rechts oben stehen drei Zahlen: die <b>Längen</b> der
+				Pfeile, ihr <b>Skalarprodukt</b> und der <b>Kosinus</b> des Winkels dazwischen.</p>
+			<div class="werk">
+				<p class="werk-title">Pfeil-Vergleicher <output id="dotOut"></output></p>
+				<canvas id="dotCv" class="plain" aria-label="Zwei Pfeile vom Ursprung. Die Spitzen lassen sich ziehen. Der Schatten des blauen Pfeils auf den roten ist gelb markiert."></canvas>
+				<div class="ctrls">
+					<button class="btn" type="button" data-dot="same">Gleiche Richtung</button>
+					<button class="btn" type="button" data-dot="perp">Senkrecht</button>
+					<button class="btn" type="button" data-dot="opp">Entgegen</button>
+				</div>
+				<p class="note" id="dotNote"></p>
+			</div>
+			<p>Das Skalarprodukt multipliziert die Teile, die in dieselbe Richtung zeigen, und zählt sie zusammen:
+				a·b = a₁b₁ + a₂b₂. Geometrisch ist das die Länge von a mal die Länge des gelben <b>Schattens</b>, den b auf a
+				wirft. Zeigen beide Pfeile in dieselbe Richtung, wird es groß. Stehen sie senkrecht, ist es null. Zeigen sie
+				gegeneinander, wird es negativ. Teilt man durch beide Längen, bleibt nur die Richtung übrig: die
+				<b>Kosinus-Ähnlichkeit</b> zwischen −1 und 1. Die <b>Norm</b> ‖a‖ ist die Länge des Pfeils, gerechnet mit
+				Pythagoras aus Stufe 9.</p>
+			<div class="merke">Das Skalarprodukt misst, wie sehr zwei Pfeile in dieselbe Richtung zeigen. Durch die Längen
+				geteilt ergibt sich die Kosinus-Ähnlichkeit, mit der Suchmaschinen und Sprachmodelle Bedeutungen
+				vergleichen.
+				<span class="formel">a·b = a₁b₁ + a₂b₂ = ‖a‖·‖b‖·cos θ</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a6-embeddings">KI-Netz A6 · Embeddings</a> und
+				<a href="../ai/#a2-attention">A2 · Attention</a>, wo Query und Key genau so verglichen werden.</p>
+			<div class="pruef" data-task="16a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Wie groß ist das Skalarprodukt von a = (3, 1) und b = (2, 4)?</p>
+				<form data-answer="10" data-hint="Rechne 3·2 + 1·4.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+			<div class="pruef" data-task="16b"><span class="stamp">Gelöst</span>
+				<h3>Und im Werkzeug</h3>
+				<p class="live-task">Stell beide Pfeile so ein, dass sie mindestens 2 lang sind und ihr Skalarprodukt genau
+					<b>0</b> ist, ohne den Knopf „Senkrecht“.</p>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s17" data-n="17" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">17</span>
+				<div><small>Lineare Algebra · Eigenwerte</small>
+					<h2>Pfeile, die die Richtung halten</h2>
+				</div>
+			</div>
+			<p class="raetsel">Eine Matrix verdreht und verzerrt fast jeden Pfeil. Gibt es Pfeile, die sie nur länger oder
+				kürzer macht?</p>
+			<p>Der rote Pfeil v ist deiner, zieh ihn im Kreis herum. Der blaue Pfeil zeigt, wohin die Matrix A ihn schickt.
+				Meistens zeigt A·v in eine andere Richtung. Such die Richtungen, in denen beide Pfeile auf <b>einer Linie</b>
+				liegen.</p>
+			<div class="werk">
+				<p class="werk-title">Richtungssucher <output id="eigOut"></output></p>
+				<canvas id="eigCv" class="plain" aria-label="Ein roter Pfeil, den du drehen kannst, und sein Bild unter der Matrix als blauer Pfeil."></canvas>
+				<div class="ctrls">
+					<button class="btn" type="button" data-eig="0" aria-pressed="true">A = (2 1 | 1 2)</button>
+					<button class="btn" type="button" data-eig="1" aria-pressed="false">A = (3 0 | 1 1)</button>
+					<button class="btn" type="button" data-eig="2" aria-pressed="false">Drehung um 30°</button>
+				</div>
+				<p class="note" id="eigNote"></p>
+			</div>
+			<p>Solche Pfeile heißen <b>Eigenvektoren</b>, und der Faktor, um den sie gestreckt werden, heißt
+				<b>Eigenwert</b> λ. Sie sind das Skelett der Matrix: Wer sie kennt, versteht, was die Matrix tut. Die erste
+				Matrix streckt die Diagonale um 3 und lässt die Gegendiagonale, wie sie ist. Eine reine Drehung hat keine
+				Eigenvektoren, denn sie dreht jeden Pfeil. In der KI tauchen Eigenwerte auf, wenn man fragt, in welche
+				Richtungen sich Daten am stärksten unterscheiden (Hauptkomponenten) oder ob ein Training stabil bleibt.</p>
+			<div class="merke">Ein Eigenvektor wird von der Matrix nur gestreckt, nicht gedreht. Der Streckfaktor ist der
+				Eigenwert.
+				<span class="formel">A·v = λ·v</span>
+			</div>
+			<div class="pruef" data-task="17a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p class="live-task">Finde mit der ersten Matrix <b>beide</b> Eigenrichtungen. Ein Treffer zählt, wenn rot und
+					blau auf einer Linie liegen.</p>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+			<div class="pruef" data-task="17b"><span class="stamp">Gelöst</span>
+				<h3>Nachgerechnet</h3>
+				<p>A = (2 1 | 1 2) schickt (1, 1) nach (2·1 + 1·1, 1·1 + 2·1). Wie groß ist der Eigenwert λ?</p>
+				<form data-answer="3" data-hint="(3, 3) ist wie viel mal (1, 1)?">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s18" data-n="18" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">18</span>
+				<div><small>Lineare Algebra · SVD und Low-Rank</small>
+					<h2>Ein Bild aus wenigen Schichten</h2>
+				</div>
+			</div>
+			<p class="raetsel">Ein Bild mit 32 × 32 Pixeln sind 1024 Zahlen. Kommst du mit viel weniger aus, ohne dass man
+				es merkt?</p>
+			<p>Jedes Bild ist eine Matrix aus Grauwerten. Die <b>Singulärwertzerlegung</b> (SVD) schreibt sie als Summe von
+				Schichten. Jede Schicht ist ein Streifenmuster aus einer Spalte mal einer Zeile, gewichtet mit einem
+				Singulärwert σ. Schieb den Regler und leg Schicht für Schicht übereinander.</p>
+			<div class="werk">
+				<p class="werk-title">Schichten-Stapler <output id="svdOut"></output></p>
+				<canvas id="svdCv" class="plain" aria-label="Links das Original, in der Mitte die Näherung aus k Schichten, rechts die Größe der Singulärwerte."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Schichten k <output id="svdKo">1</output></span><input type="range" id="svdK" min="1" max="32" value="1" /></label>
+					<button class="btn" type="button" id="svdPic">Anderes Bild</button>
+				</div>
+				<p class="note" id="svdNote"></p>
+			</div>
+			<p>Die Singulärwerte sind der Größe nach sortiert, und meist fallen sie schnell ab. Die ersten Schichten tragen
+				fast alles, die letzten nur noch Rauschen. Wer nach k Schichten aufhört, hat eine
+				<b>Low-Rank-Approximation</b>: Statt 32 · 32 Zahlen speichert man k · (32 + 32 + 1). Genau diesen Trick
+				nutzt <b>LoRA</b> beim Fine-Tuning: Die Änderung an einer riesigen Gewichtsmatrix wird als Produkt zweier
+				schmaler Matrizen gelernt.</p>
+			<div class="merke">Jede Matrix ist eine Summe von Schichten σ·u·vᵀ, sortiert nach Wichtigkeit. Die ersten k
+				Schichten sind die beste Näherung mit Rang k.
+				<span class="formel">A ≈ σ₁u₁v₁ᵀ + … + σₖuₖvₖᵀ</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a3-finetuning">KI-Netz A3 · LoRA und Fine-Tuning</a>.</p>
+			<div class="pruef" data-task="18a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Eine Matrix hat 100 × 100 Einträge. Wie viele Zahlen brauchst du für eine Näherung mit Rang 10, wenn du
+					zu jeder Schicht eine Spalte, eine Zeile und ein σ speicherst?</p>
+				<form data-answer="2010|2000" data-tol="0" data-hint="Pro Schicht 100 + 100 + 1 Zahlen.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s19" data-n="19" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">19</span>
+				<div><small>Analysis · Kettenregel und Gradient</small>
+					<h2>Schuld rückwärts verteilen</h2>
+				</div>
+			</div>
+			<p class="raetsel">Ein Netz hat Milliarden Regler und liegt falsch. Woher weiß es, an welchem Regler es in welche
+				Richtung drehen soll?</p>
+			<p>Hier ist das kleinste Netz der Welt: ein Neuron mit Gewicht w und Verschiebung b. Es bekommt x = 2 und soll
+				y = 1 ausgeben. Oben fließen die Werte <b>vorwärts</b>, unten fließt die Schuld <b>rückwärts</b>. Jeder Kasten
+				gibt die ankommende Schuld weiter, malgenommen mit seiner eigenen Ableitung.</p>
+			<div class="werk">
+				<p class="werk-title">Rechengraph <output id="bpOut"></output></p>
+				<canvas id="bpCv" class="plain" aria-label="Rechengraph von x, w und b über Produkt, Summe, Fehler und Quadrat zum Verlust. Oben die Werte, unten die Ableitungen."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Gewicht w <output id="bpWo">1</output></span><input type="range" id="bpW" min="-2" max="2" step="0.1" value="1" /></label>
+					<label class="slider"><span>Verschiebung b <output id="bpBo">0</output></span><input type="range" id="bpB" min="-2" max="2" step="0.1" value="0" /></label>
+					<button class="btn" type="button" id="bpBack">Rückwärts rechnen</button>
+					<button class="btn" type="button" id="bpStep">Einen Lernschritt</button>
+				</div>
+				<p class="note" id="bpNote"></p>
+			</div>
+			<p>Das ist die <b>Kettenregel</b> aus der Ableitung (Stufe 13): Hängen Funktionen hintereinander, multiplizieren
+				sich ihre Steigungen. Der Verlust L hängt über e und z von w ab, also ist ∂L/∂w = ∂L/∂e · ∂e/∂z · ∂z/∂w. Das
+				Zeichen ∂ heißt <b>partielle Ableitung</b>: Man dreht an einem Regler und hält alle anderen fest. Alle
+				partiellen Ableitungen zusammen bilden den <b>Gradienten</b>, den Pfeil, der bergauf zeigt. Ein Lernschritt
+				geht ein Stück in die Gegenrichtung. <b>Backpropagation</b> ist nichts anderes als dieses Rückwärtsrechnen,
+				nur über Millionen Kästen. Hat eine Schicht viele Ausgänge, ordnet man alle Ableitungen in einer Tabelle an,
+				der <b>Jacobi-Matrix</b>.</p>
+			<div class="merke">Kettenregel: Steigungen hintereinander werden malgenommen. Backpropagation wendet sie
+				rückwärts durch das ganze Netz an und liefert für jeden Regler, wie stark er schuld ist.
+				<span class="formel">∂L/∂w = ∂L/∂e · ∂e/∂z · ∂z/∂w = 2e · 1 · x</span>
+			</div>
+			<div class="pruef" data-task="19a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Mit w = 1 und b = 0 ist z = 2, der Fehler e = z − y = 1 und L = e² = 1. Wie groß ist ∂L/∂w?</p>
+				<form data-answer="4" data-hint="2e · 1 · x mit e = 1 und x = 2.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s20" data-n="20" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">20</span>
+				<div><small>Optimierung · Gradient Descent bis Adam</small>
+					<h2>Im Nebel ins Tal</h2>
+				</div>
+			</div>
+			<p class="raetsel">Du stehst nachts im Gebirge und siehst nur den Boden unter deinen Füßen. Wie findest du ins
+				Tal, und wie groß sollten deine Schritte sein?</p>
+			<p>Die Höhenlinien zeigen eine Verlustlandschaft mit einem langen, schmalen Tal. Tipp auf die Karte, um den
+				Startpunkt zu setzen. Dann läuft der Optimierer: Jeder Schritt geht gegen den Gradienten, mal der
+				<b>Lernrate</b>.</p>
+			<div class="werk">
+				<p class="werk-title">Talsucher <output id="gdOut"></output></p>
+				<canvas id="gdCv" class="plain" aria-label="Höhenlinien einer Verlustfunktion. Tippe, um den Startpunkt zu setzen. Der Weg des Optimierers wird eingezeichnet."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Lernrate <output id="gdLro">0,05</output></span><input type="range" id="gdLr" min="0.01" max="0.25" step="0.01" value="0.05" /></label>
+					<label class="slider"><span>Rauschen (SGD) <output id="gdNo">0</output></span><input type="range" id="gdN" min="0" max="1" step="0.1" value="0" /></label>
+				</div>
+				<div class="ctrls">
+					<button class="btn" type="button" data-opt="gd" aria-pressed="true">Gradient Descent</button>
+					<button class="btn" type="button" data-opt="mom" aria-pressed="false">Momentum</button>
+					<button class="btn" type="button" data-opt="adam" aria-pressed="false">Adam</button>
+					<button class="btn primary" type="button" id="gdRun">Loslaufen</button>
+				</div>
+				<p class="note" id="gdNote"></p>
+			</div>
+			<p>Bei zu kleiner Lernrate kriechst du. Bei zu großer springst du von Wand zu Wand, bis alles explodiert. Das Tal
+				ist quer viel steiler als längs, darum gibt es keine Schrittweite, die für beide Richtungen gut passt.
+				<b>Momentum</b> merkt sich die bisherige Richtung wie eine rollende Kugel. <b>Adam</b> teilt jede Richtung
+				durch ihre typische Steigung und macht so in steilen und flachen Richtungen ähnlich große Schritte.
+				<b>SGD</b> schätzt den Gradienten aus einem kleinen Stapel Daten statt aus allen. Das ist billig, aber
+				verrauscht. In der Praxis kommen dazu ein <b>Learning-Rate-Schedule</b> (erst ein kurzes <b>Warmup</b>, dann
+				langsam kleiner werden) und <b>Weight Decay</b>, der alle Gewichte leicht Richtung null zieht. AdamW ist
+				Adam mit sauber abgetrenntem Weight Decay, der Standard beim Training von Sprachmodellen.</p>
+			<div class="merke">Gradientenabstieg: immer ein Stück gegen den Gradienten. Die Lernrate bestimmt die
+				Schrittgröße, Momentum und Adam passen die Schritte an die Form der Landschaft an.
+				<span class="formel">w ← w − η · ∇L(w)</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ml/">20 ML-Algorithmen</a> zeigt Gradientenabstieg bei Regression
+				und neuronalen Netzen.</p>
+			<div class="pruef" data-task="20a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p class="live-task">Bring <b>Gradient Descent</b> ohne Rauschen vom Startpunkt oben links in höchstens
+					<b>40 Schritten</b> ins Ziel. Finde die passende Lernrate.</p>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s21" data-n="21" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">21</span>
+				<div><small>Wahrscheinlichkeit · Satz von Bayes</small>
+					<h2>Positiv getestet, und jetzt?</h2>
+				</div>
+			</div>
+			<p class="raetsel">Ein Test erkennt 90 % der Kranken. Du bist positiv. Wie wahrscheinlich bist du wirklich
+				krank? Die meisten raten 90 %. Meist liegen sie weit daneben.</p>
+			<p>Jeder Punkt ist ein Mensch, 1000 insgesamt. Stell ein, wie häufig die Krankheit ist, wie gut der Test Kranke
+				findet und wie oft er bei Gesunden fälschlich anschlägt. Zähl dann nur die Punkte mit Ring: alle, die positiv
+				getestet wurden.</p>
+			<div class="werk">
+				<p class="werk-title">1000 Menschen <output id="bayOut"></output></p>
+				<canvas id="bayCv" class="plain" aria-label="1000 Punkte, gefärbt nach krank und gesund, mit Ring für positiv getestet."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Häufigkeit krank <output id="bayPo">1 %</output></span><input type="range" id="bayP" min="0.5" max="30" step="0.5" value="1" /></label>
+					<label class="slider"><span>Trefferquote bei Kranken <output id="baySo">90 %</output></span><input type="range" id="bayS" min="50" max="100" value="90" /></label>
+					<label class="slider"><span>Fehlalarm bei Gesunden <output id="bayFo">9 %</output></span><input type="range" id="bayF" min="0" max="30" step="0.5" value="9" /></label>
+				</div>
+				<p class="note" id="bayNote"></p>
+			</div>
+			<p>Wenn die Krankheit selten ist, gibt es so viele Gesunde, dass schon wenige Fehlalarme die echten Treffer
+				überstimmen. Das Vorwissen, wie häufig etwas ist, heißt <b>Prior</b> oder Basisrate. Der Test liefert die
+				<b>Likelihood</b>. Zusammen ergeben sie die <b>Posterior</b>, dein Wissen nach dem Test. Der Satz von Bayes
+				ist nur das Zählen von eben, als Formel geschrieben. Ein Sprachmodell rechnet ständig so: Wie wahrscheinlich
+				ist dieses Wort, gegeben alles, was davor kam?</p>
+			<div class="merke">Bayes: Wissen nach dem Befund = Vorwissen mal Passung, geteilt durch alles, was zum Befund
+				passt. Seltenes bleibt selbst nach einem guten Test oft unwahrscheinlich.
+				<span class="formel">P(K | +) = P(+ | K) · P(K) / P(+)</span>
+			</div>
+			<div class="pruef" data-task="21a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Häufigkeit 1 %, Trefferquote 90 %, Fehlalarm 9 %. Wie viel Prozent der positiv Getesteten sind wirklich
+					krank? Runde auf ganze Prozent.</p>
+				<form data-answer="9" data-tol="1" data-hint="Von 1000 sind 10 krank, davon 9 positiv. Von 990 Gesunden sind etwa 89 positiv.">
+					<input type="text" inputmode="decimal" aria-label="Antwort in Prozent" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s22" data-n="22" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">22</span>
+				<div><small>Statistik · Maximum Likelihood und Sampling</small>
+					<h2>Die Münze verhören</h2>
+				</div>
+			</div>
+			<p class="raetsel">Eine Münze ist gezinkt, aber niemand sagt dir wie. Du darfst sie werfen. Welche Schätzung
+				ist die beste, und wie sicher bist du dir?</p>
+			<p>Wirf die Münze. Die Kurve zeigt für jede denkbare Kopf-Wahrscheinlichkeit p, wie gut sie deine Würfe erklärt:
+				die <b>Likelihood</b>. Der Gipfel ist die Schätzung, die deine Daten am wahrscheinlichsten macht. Das graue
+				Band ist das 95-%-<b>Konfidenzintervall</b>.</p>
+			<div class="werk">
+				<p class="werk-title">Münz-Verhör <output id="mlOut"></output></p>
+				<canvas id="mlCv" class="plain" aria-label="Likelihood-Kurve über der Kopf-Wahrscheinlichkeit p, mit Gipfel und Konfidenzband."></canvas>
+				<div class="ctrls">
+					<button class="btn" type="button" data-ml="1">1 Wurf</button>
+					<button class="btn" type="button" data-ml="10">10 Würfe</button>
+					<button class="btn" type="button" data-ml="100">100 Würfe</button>
+					<button class="btn" type="button" id="mlNew">Neue Münze</button>
+					<button class="btn" type="button" id="mlShow" aria-pressed="false">Wahres p zeigen</button>
+				</div>
+				<p class="note" id="mlNote"></p>
+			</div>
+			<p>Der Gipfel liegt immer genau bei k/n, dem Anteil Kopf. Mit mehr Würfen wird die Kurve schmaler, weil die Daten
+				andere Werte immer klarer ausschließen. Das Band schrumpft wie 1/√n: Für halb so breit brauchst du viermal so
+				viele Würfe. Ein Sprachmodell wird genauso trainiert: Man sucht die Gewichte, unter denen die Texte aus dem
+				Training am wahrscheinlichsten sind. Beim Schreiben passiert das Gegenstück, das <b>Sampling</b>: Das Modell
+				würfelt das nächste Wort aus seiner Verteilung.</p>
+			<div class="merke">Maximum Likelihood: Wähle die Erklärung, unter der deine Daten am wahrscheinlichsten sind. Die
+				Unsicherheit schrumpft mit 1/√n.
+				<span class="formel">p̂ = k / n · 95 %-Band ≈ p̂ ± 2·√(p̂(1−p̂)/n)</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a9-statistik">KI-Netz A9 · Statistik bei Evals</a>, wo genau
+				dieses Band über Modellvergleiche entscheidet.</p>
+			<div class="pruef" data-task="22a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Bei 10 Würfen kam 7-mal Kopf. Wo liegt der Gipfel der Likelihood?</p>
+				<form data-answer="0.7" data-tol="0.001" data-hint="Anteil Kopf: k geteilt durch n.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s23" data-n="23" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">23</span>
+				<div><small>Informationstheorie · Entropie, Cross-Entropy, KL</small>
+					<h2>Wie überrascht ist das Modell?</h2>
+				</div>
+			</div>
+			<p class="raetsel">„Der Hund bellt den …“ Welches Wort kommt? Wie misst man, wie gut ein Sprachmodell das
+				nächste Wort vorhersagt, mit einer einzigen Zahl?</p>
+			<p>Oben steht die echte Verteilung p: wie oft jedes Wort in echten Texten folgt. Unten steht, was das Modell
+				glaubt: q. Zieh die Balken hoch und runter. Rechts siehst du, wie überrascht das Modell im Schnitt ist.</p>
+			<div class="werk">
+				<p class="werk-title">Überraschungsmesser <output id="entOut"></output></p>
+				<canvas id="entCv" class="plain" aria-label="Zwei Balkenreihen über fünf Wörtern: oben die echte Verteilung, unten die des Modells. Die Balken lassen sich ziehen."></canvas>
+				<div class="ctrls">
+					<button class="btn" type="button" data-ent="copy">Modell = Wahrheit</button>
+					<button class="btn" type="button" data-ent="flat">Modell rät gleichmäßig</button>
+					<button class="btn" type="button" data-ent="wrong">Modell irrt sich sicher</button>
+				</div>
+				<p class="note" id="entNote"></p>
+			</div>
+			<p>Ein Ereignis mit Wahrscheinlichkeit q überrascht dich um −log₂ q Bit: ein Münzwurf 1 Bit, ein 1-aus-8 Wurf 3
+				Bit. Die <b>Entropie</b> H(p) ist die durchschnittliche Überraschung, wenn man die Wahrheit kennt, also wie
+				unvorhersehbar der Text selbst ist. Die <b>Cross-Entropy</b> H(p, q) ist die Überraschung, wenn die Welt nach
+				p würfelt, du aber nach q wettest. Sie ist nie kleiner als H(p). Der Abstand heißt
+				<b>KL-Divergenz</b>: der Preis des falschen Glaubens. Sprachmodelle werden genau darauf trainiert: die
+				Cross-Entropy des nächsten Tokens möglichst klein machen. <b>Perplexity</b> = 2 hoch Cross-Entropy, also:
+				Zwischen wie vielen Wörtern schwankt das Modell gefühlt?</p>
+			<div class="merke">Entropie misst Unvorhersehbarkeit, Cross-Entropy die Überraschung eines Modells, KL den
+				Unterschied. Training eines Sprachmodells heißt: Cross-Entropy senken.
+				<span class="formel">H(p,q) = −Σ p·log₂ q = H(p) + KL(p‖q)</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a3-pretraining">KI-Netz A3 · Pretraining</a> und
+				<a href="../ai/#a4-sampling">A4 · Sampling</a>.</p>
+			<div class="pruef" data-task="23a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Ein Modell verteilt seine Wahrscheinlichkeit gleichmäßig auf 8 Wörter, und eins davon ist richtig. Wie
+					groß ist seine Perplexity?</p>
+				<form data-answer="8" data-hint="Die Überraschung ist log₂ 8 = 3 Bit. Perplexity = 2 hoch das.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
 		<section class="weiter" id="weiter">
 			<h2>Heft voll. Und jetzt?</h2>
 			<p>Du hast die Werkzeuge, mit denen Physik, Chemie und Informatik arbeiten. Hier kannst du sie gleich
@@ -633,6 +1000,7 @@
 				<a href="../schall/"><b>Musik und Schall</b><span>Fourier zum Anhören: Obertöne mischen.</span></a>
 				<a href="../ml/"><b>20 ML-Algorithmen</b><span>Ableitung, Statistik und Matrizen bei der Arbeit.</span></a>
 				<a href="../ki/"><b>Sprach-KI</b><span>Wörter als Vektoren: mit Bedeutung rechnen.</span></a>
+				<a href="../ai/"><b>KI-Netz</b><span>Alle Themen für AI-Experten als Liniennetz.</span></a>
 			</div>
 		</section>
 	</main>
@@ -645,6 +1013,7 @@
 	<script src="./stufen-a.js"></script>
 	<script src="./stufen-b.js"></script>
 	<script src="./stufen-c.js"></script>
+	<script src="./stufen-d.js"></script>
 </body>
 
 </html>
