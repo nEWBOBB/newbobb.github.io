@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>KI-Netz: alle Themen für AI-Experten — Newbobb Lab</title>
+	<meta name="description"
+		content="Das KI-Netz: 14 Linien und 95 Stationen von Attention über KV-Cache, Agenten, MCP und Evals bis Sicherheit, EU AI Act und Adoption. Mit 25 Werkzeugen zum Anfassen, einer Prüffrage je Haltestelle und einem Fahrgastpass für deinen Stand." />
+	<meta name="theme-color" content="#141414" />
+	<link rel="stylesheet" href="../assets/fonts/hanken-grotesk.css" />
+	<link rel="stylesheet" href="../assets/fonts/space-mono.css" />
+	<link rel="stylesheet" href="./netz.css" />
+</head>
+
+<body>
+	<a class="skip" href="#netz">Zum Liniennetz springen</a>
+
+	<header class="kopf">
+		<a class="heim" href="../">← newbobb</a>
+		<span class="marke" aria-hidden="true"><b>KI</b>Netz</span>
+		<a class="kopf-link" href="#pass">Fahrgastpass</a>
+	</header>
+
+	<main>
+		<section class="auftakt">
+			<div class="auftakt-text">
+				<p class="vorzeile">Sonderbereich · Liniennetzplan</p>
+				<h1>Das KI-Netz.<br /><span>Alle Themen, die ein AI-Experte kennen sollte.</span></h1>
+				<p class="lede">14 Linien, 95 Haltestellen, vier Tarifzonen: vom Rechnen im Inneren eines Sprachmodells
+					über Betrieb, Agenten und Evals bis zu Sicherheit, Recht und der Frage, wie eine Organisation KI
+					wirklich nutzt. Tipp eine Haltestelle an, lies das Schild, probier das Werkzeug, beantworte die Prüffrage und
+					trag ein, wie gut du das Thema kannst.</p>
+				<ul class="legende" aria-label="Legende">
+					<li><i class="lg-dot" style="--lvl:0"></i>offen</li>
+					<li><i class="lg-dot" style="--lvl:1"></i>kenne ich</li>
+					<li><i class="lg-dot" style="--lvl:2"></i>kann ich erklären</li>
+					<li><i class="lg-dot" style="--lvl:3"></i>kann ich anwenden</li>
+					<li><i class="lg-dot lg-werk" style="--lvl:0"></i>mit Werkzeug</li>
+					<li><b class="lg-express">EXPRESS</b>Kernlinie</li>
+				</ul>
+			</div>
+			<aside class="tafel" aria-labelledby="tafelTitel">
+				<p class="tafel-kopf"><span id="tafelTitel">Nächste Abfahrten</span><span class="tafel-uhr" id="uhr" aria-hidden="true">--:--</span></p>
+				<ol class="tafel-liste" id="tafel"></ol>
+				<p class="tafel-fuss">Empfohlen nach deinem Pass · Kernlinien zuerst</p>
+			</aside>
+		</section>
+
+		<nav class="filter" aria-label="Netz filtern">
+			<button type="button" data-filter="alle" aria-pressed="true">Alle Linien</button>
+			<button type="button" data-filter="kern" aria-pressed="false">Nur Express</button>
+			<button type="button" data-filter="werk" aria-pressed="false">Haltestellen mit Werkzeug</button>
+			<button type="button" data-filter="offen" aria-pressed="false">Noch offen</button>
+		</nav>
+
+		<section class="netz" id="netz" aria-label="Liniennetz"></section>
+
+		<section class="pass" id="pass" aria-labelledby="passTitel">
+			<div class="pass-karte">
+				<div class="pass-kopf">
+					<p class="vorzeile">Fahrschein · gültig für alle Zonen</p>
+					<h2 id="passTitel">Dein Fahrgastpass</h2>
+					<p class="pass-zahl" id="passZahl">0 %</p>
+					<p class="pass-sub" id="passSub"></p>
+				</div>
+				<ol class="pass-linien" id="passLinien"></ol>
+				<div class="pass-knoepfe">
+					<button type="button" class="knopf" id="passKopie">Stand als Text kopieren</button>
+					<button type="button" class="knopf leise" id="passReset">Pass entwerten (alles löschen)</button>
+				</div>
+				<p class="pass-hinweis" id="passHinweis" aria-live="polite">Ziel: Bei Kernlinien zählt „kann ich anwenden“, bei allen anderen reicht „kann ich erklären“. Mit ▶ startest du die Abschlussfahrt einer Linie: alle Prüffragen am Stück, ab 80 % gibt es einen Stempel. Alles bleibt in diesem Browser gespeichert.</p>
+			</div>
+			<div class="pass-umstieg">
+				<h2>Umsteigen im Lab</h2>
+				<p>Die Mathematik hinter Linie A1 steht im <a href="../math/#s16">Mathe-Heft, Heft 4</a>: Skalarprodukt,
+					SVD, Backpropagation, Gradientenabstieg, Bayes, Entropie, Jacobi-Matrix, Verteilungen und Overfitting
+					zum Anfassen. Klassisches ML mit 20
+					Algorithmen findest du unter <a href="../ml/">20 ML-Algorithmen</a>, den sanften Einstieg in
+					<a href="../ki/">Sprach-KI</a> und <a href="../agenten/">Agenten</a> in der Reihe Verstehen.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="fuss">
+		<a href="../">← zurück zum Lab</a>
+		<span>Stand der Inhalte: Dezember 2026. Namen, Preise und Ranglisten ändern sich schnell.</span>
+	</footer>
+
+	<dialog class="halt" id="halt" aria-labelledby="haltName">
+		<div class="halt-innen" id="haltInnen"></div>
+	</dialog>
+
+	<script src="./netz-daten.js"></script>
+	<script src="./fragen.js"></script>
+	<script src="./netz.js"></script>
+	<script src="./werke-a.js"></script>
+	<script src="./werke-b.js"></script>
+	<script src="./werke-c.js"></script>
+</body>
+
+</html>

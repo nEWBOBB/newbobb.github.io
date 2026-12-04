@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "ai/index.html"
+        ],
+        "createdAt": "2026-12-04T15:17:51.615Z",
+        "reason": "Claude: deliberate printed-transit-map paper (#f5f3ec) chosen for the KI-Netz Liniennetzplan concept"
+      }
+    ]
   }
 }

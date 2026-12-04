@@ -922,3 +922,40 @@ input[type="range"] {
 		height: 6.4px;
 	}
 }
+
+/* Querverweis ins KI-Netz, als kleines Umsteige-Schild */
+.umsteigen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	align-items: baseline;
+	max-width: 700px;
+	padding: 8px 12px;
+	font: 500 0.9rem/1.5 var(--mono);
+	color: var(--text);
+	border: 1.5px dashed var(--grid-strong);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.6);
+}
+
+.umsteigen::before {
+	content: "⇄";
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.umsteigen a {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+/* Tooltips am rechten Rand dürfen die Seite nicht verbreitern */
+.path-groups {
+	overflow-x: clip;
+}
+
+.ctrl-label {
+	align-self: center;
+	font-weight: 700;
+	font-size: 0.92rem;
+}
