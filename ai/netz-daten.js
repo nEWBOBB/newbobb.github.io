@@ -25,7 +25,7 @@ window.NETZ = {
 						"Die Grundlagen stehen im Mathe-Heft, Heft 3 und 4: vom Gitter-Verformer über das Skalarprodukt bis zur SVD, die ein Bild aus wenigen Schichten aufbaut und hinter LoRA steckt.",
 					],
 					merke: "Vektoren sind Bedeutungen, Matrizen sind Umformungen, und das Skalarprodukt misst Ähnlichkeit.",
-					um: [{ href: "../math/#s15", text: "Mathe 15 · Matrizen" }, { href: "../math/#s16", text: "Mathe 16 · Skalarprodukt" }, { href: "../math/#s17", text: "Mathe 17 · Eigenvektoren" }, { href: "../math/#s18", text: "Mathe 18 · SVD" }],
+					um: [{ href: "../math/#s15", text: "Mathe 15 · Matrizen" }, { href: "../math/#s16", text: "Mathe 16 · Skalarprodukt" }, { href: "../math/#s17", text: "Mathe 17 · Eigenvektoren" }, { href: "../math/#s18", text: "Mathe 18 · SVD" }, { href: "../math/#s24", text: "Mathe 24 · Matrixmultiplikation" }],
 				},
 				{
 					id: "a1-analysis",
@@ -36,7 +36,7 @@ window.NETZ = {
 						"Weil ein Netz aus vielen hintereinandergeschalteten Funktionen besteht, braucht man die Kettenregel. Backpropagation wendet sie rückwärts durch alle Schichten an.",
 					],
 					merke: "Der Gradient zeigt bergauf. Backpropagation ist die Kettenregel, rückwärts durch das Netz.",
-					um: [{ href: "../math/#s13", text: "Mathe 13 · Ableitung" }, { href: "../math/#s19", text: "Mathe 19 · Kettenregel" }],
+					um: [{ href: "../math/#s13", text: "Mathe 13 · Ableitung" }, { href: "../math/#s19", text: "Mathe 19 · Kettenregel" }, { href: "../math/#s25", text: "Mathe 25 · Jacobi-Matrix" }],
 				},
 				{
 					id: "a1-wahrscheinlichkeit",
@@ -47,7 +47,7 @@ window.NETZ = {
 						"Statistik brauchst du spätestens beim Messen: Ist Modell B wirklich besser als A, oder war es Zufall? Dafür gibt es Konfidenzintervalle und Signifikanztests.",
 					],
 					merke: "Modelle liefern Verteilungen. Wer Ergebnisse vergleicht, braucht Fehlerbalken.",
-					um: [{ href: "../math/#s11", text: "Mathe 11 · Wahrscheinlichkeit" }, { href: "../math/#s12", text: "Mathe 12 · Statistik" }, { href: "../math/#s21", text: "Mathe 21 · Bayes" }, { href: "../math/#s22", text: "Mathe 22 · Maximum Likelihood" }, "a9-statistik"],
+					um: [{ href: "../math/#s11", text: "Mathe 11 · Wahrscheinlichkeit" }, { href: "../math/#s12", text: "Mathe 12 · Statistik" }, { href: "../math/#s21", text: "Mathe 21 · Bayes" }, { href: "../math/#s22", text: "Mathe 22 · Maximum Likelihood" }, { href: "../math/#s26", text: "Mathe 26 · Erwartungswert & Varianz" }, "a9-statistik"],
 				},
 				{
 					id: "a1-info",
@@ -81,7 +81,7 @@ window.NETZ = {
 						"Diese Denkweise trägt bis zu den Evals von heute: Ein Benchmark, der im Training war, misst Auswendiglernen statt Können.",
 					],
 					merke: "Nur Daten, die das Modell nie gesehen hat, sagen etwas über seine Leistung.",
-					um: [{ href: "../ml/", text: "20 ML-Algorithmen" }, "a9-benchmarks"],
+					um: [{ href: "../math/#s27", text: "Mathe 27 · Overfitting & Cross-Validation" }, { href: "../ml/", text: "20 ML-Algorithmen" }, "a9-benchmarks"],
 				},
 				{
 					id: "a1-netze",
@@ -92,7 +92,7 @@ window.NETZ = {
 						"Normalisierung (LayerNorm, heute oft das einfachere RMSNorm) hält die Zahlen zwischen den Schichten in einem vernünftigen Bereich. Dropout schaltet beim Training zufällig Neuronen ab und bremst Auswendiglernen.",
 					],
 					merke: "Ohne Nichtlinearität ist ein tiefes Netz so stark wie eine einzige Matrix.",
-					um: [{ href: "../ml/", text: "20 ML-Algorithmen" }, { href: "../computers/", text: "Informatik 17 · Perzeptron" }, "a2-block"],
+					um: [{ href: "../math/#s24", text: "Mathe 24 · Schicht auf Schicht" }, { href: "../ml/", text: "20 ML-Algorithmen" }, { href: "../computers/", text: "Informatik 17 · Perzeptron" }, "a2-block"],
 					werk: "aktivierung",
 				},
 			],

@@ -953,3 +953,9 @@ input[type="range"] {
 .path-groups {
 	overflow-x: clip;
 }
+
+.ctrl-label {
+	align-self: center;
+	font-weight: 700;
+	font-size: 0.92rem;
+}

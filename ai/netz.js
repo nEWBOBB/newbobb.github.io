@@ -551,7 +551,7 @@
 			const ok = quote >= BESTANDEN;
 			innen.innerHTML = `${kopf}<div class="halt-teil">${band}
 				<div class="fahrt-ergebnis${ok ? " bestanden" : ""}">
-					<p class="fahrt-stempel" aria-hidden="true">${ok ? "Entwertet ✓" : "Nochmal"}</p>
+					<p class="fahrt-stempel" aria-hidden="true">${ok ? "Gestempelt ✓" : "Nochmal"}</p>
 					<p class="fahrt-zahl">${fahrt.richtig} / ${ids.length}</p>
 					<p>${ok ? `Bestanden. Die Linie A${l.nr} trägt jetzt einen Stempel in deinem Pass.` : `Ab ${Math.ceil(BESTANDEN * ids.length)} richtigen gibt es den Stempel. Lies die Haltestellen, bei denen du danebenlagst, und fahr nochmal.`} Der Stempel ersetzt nicht deine eigene Einschätzung: Ob du ein Thema anwenden kannst, zeigt erst echte Arbeit.</p>
 				</div>

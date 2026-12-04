@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title>Mathe-Heft — Newbobb Lab</title>
 	<meta name="description"
-		content="Mathe von A bis Z in 23 Stufen zum Knobeln: von Stellenwert, Brüchen und Gleichungen über Ableitung, Integral und Matrizen bis zur Mathe für KI mit Skalarprodukt, SVD, Backpropagation, Gradientenabstieg, Bayes und Entropie." />
+		content="Mathe von A bis Z in 27 Stufen zum Knobeln: von Stellenwert, Brüchen und Gleichungen über Ableitung, Integral und Matrizen bis zur Mathe für KI mit Skalarprodukt, SVD, Backpropagation, Gradientenabstieg, Bayes, Entropie, Jacobi-Matrix, Verteilungen und Overfitting." />
 	<meta name="theme-color" content="#fbf8ef" />
 	<link rel="stylesheet" href="../assets/fonts/caveat.css" />
 	<link rel="stylesheet" href="../assets/fonts/source-serif-4.css" />
@@ -18,7 +18,7 @@
 	<a class="skip" href="#pfad">Zum Lernpfad springen</a>
 	<header class="top">
 		<a class="home" href="../#faecher">newbobb <span>/ Mathe-Heft</span></a>
-		<p class="meter" aria-label="Gelöste Stufen"><span>0 / 23</span><i aria-hidden="true"><b></b></i></p>
+		<p class="meter" aria-label="Gelöste Stufen"><span>0 / 27</span><i aria-hidden="true"><b></b></i></p>
 	</header>
 
 	<main>
@@ -26,7 +26,7 @@
 			<div class="label"><small>Fach 01 · Stufe 1 der Leiter</small><b>Mathe-Heft</b></div>
 			<h1>Mathe von A bis Z,<br />zum Selbst-Herausfinden.</h1>
 			<p class="lede">Mathe ist die unterste Stufe der Leiter: Physik, Chemie und Informatik sind in ihr geschrieben.
-				In vier Heften gehst du in <mark>23 Stufen</mark> vom Zählen über Ableitung, Integral und Matrizen bis zu der Mathe, mit der Sprachmodelle lernen. Jede
+				In vier Heften gehst du in <mark>27 Stufen</mark> vom Zählen über Ableitung, Integral und Matrizen bis zu der Mathe, mit der Sprachmodelle lernen. Jede
 				Stufe benutzt nur, was du davor gelernt hast.</p>
 			<ol class="howto">
 				<li><b>Rätsel lesen.</b> Jede Stufe beginnt mit einer Frage, die du noch nicht beantworten kannst.</li>
@@ -849,7 +849,7 @@
 				<span class="formel">w ← w − η · ∇L(w)</span>
 			</div>
 			<p class="umsteigen">Umsteigen: <a href="../ml/">20 ML-Algorithmen</a> zeigt Gradientenabstieg bei Regression
-				und neuronalen Netzen.</p>
+				und neuronalen Netzen. Warmup, Schedules und Weight Decay zum Ausprobieren: <a href="../ai/#a1-optimierung">KI-Netz A1 · Optimierung</a>.</p>
 			<div class="pruef" data-task="20a"><span class="stamp">Gelöst</span>
 				<h3>Prüf dich</h3>
 				<p class="live-task">Bring <b>Gradient Descent</b> ohne Rauschen vom Startpunkt oben links in höchstens
@@ -990,6 +990,224 @@
 			</div>
 		</section>
 
+		<section class="stufe" id="s24" data-n="24" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">24</span>
+				<div><small>Lineare Algebra · Matrixmultiplikation</small>
+					<h2>Schicht auf Schicht</h2>
+				</div>
+			</div>
+			<p class="raetsel">Ein Netz schickt Daten erst durch Schicht A, dann durch Schicht B. Könnte eine einzige
+				Schicht dasselbe? Und spielt die Reihenfolge eine Rolle?</p>
+			<p>Das graue F ist der Eingang. Wähl, was Schicht A und Schicht B mit der Ebene machen. Die dünne Form zeigt den
+				Zwischenstand nach A, die dicke das Ergebnis nach B. Die gestrichelte Form rechnet stattdessen mit einer
+				einzigen Matrix, dem Produkt B·A.</p>
+			<div class="werk">
+				<p class="werk-title">Schichtenkette <output id="chainOut"></output></p>
+				<canvas id="chainCv" class="plain" aria-label="Ein F, das von zwei Matrizen nacheinander verformt wird. Gestrichelt das Ergebnis der Produktmatrix."></canvas>
+				<div class="ctrls" role="group" aria-label="Schicht A">
+					<span class="ctrl-label">Schicht A:</span>
+					<button class="btn" type="button" data-ca="0" aria-pressed="false">Strecken</button>
+					<button class="btn" type="button" data-ca="1" aria-pressed="true">Scheren</button>
+					<button class="btn" type="button" data-ca="2" aria-pressed="false">Drehen 90°</button>
+					<button class="btn" type="button" data-ca="3" aria-pressed="false">Spiegeln</button>
+				</div>
+				<div class="ctrls" role="group" aria-label="Schicht B">
+					<span class="ctrl-label">Schicht B:</span>
+					<button class="btn" type="button" data-cb="0" aria-pressed="false">Strecken</button>
+					<button class="btn" type="button" data-cb="1" aria-pressed="false">Scheren</button>
+					<button class="btn" type="button" data-cb="2" aria-pressed="true">Drehen 90°</button>
+					<button class="btn" type="button" data-cb="3" aria-pressed="false">Spiegeln</button>
+				</div>
+				<div class="ctrls">
+					<button class="btn" type="button" id="chainSwap">A und B tauschen</button>
+					<button class="btn" type="button" id="chainRelu" aria-pressed="false">ReLU zwischen A und B</button>
+				</div>
+				<p class="note" id="chainNote"></p>
+			</div>
+			<p>Zwei lineare Schichten hintereinander sind wieder eine lineare Schicht: Ihre Matrix ist das
+				<b>Produkt</b> B·A. Jeder Eintrag des Produkts ist ein Skalarprodukt aus einer Zeile von B und einer Spalte
+				von A. Die Reihenfolge zählt: Erst scheren, dann drehen ist etwas anderes als erst drehen, dann scheren,
+				also ist B·A meist nicht A·B. Und darum braucht ein tiefes Netz eine <b>Nichtlinearität</b> wie ReLU
+				zwischen den Schichten. Ohne sie wären hundert Schichten so stark wie eine. Mit ReLU knickt die Form am
+				Rand, und keine einzelne Matrix kann das nachmachen.</p>
+			<div class="merke">Erst A, dann B ist dasselbe wie die eine Matrix B·A. Eintrag in Zeile i, Spalte j: Zeile i von
+				B mal Spalte j von A.
+				<span class="formel">(B·A)ᵢⱼ = Σₖ Bᵢₖ · Aₖⱼ</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a1-netze">KI-Netz A1 · Neuronale Netze</a> und
+				<a href="../ai/#a2-block">A2 · Transformer-Block</a>, wo jede Schicht genau so eine Matrix ist.</p>
+			<div class="pruef" data-task="24a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>A = (1 1 | 0 1) schert, B = (2 0 | 0 3) streckt. Welche Zahl steht in B·A oben rechts?</p>
+				<form data-answer="2" data-hint="Zeile 1 von B ist (2, 0), Spalte 2 von A ist (1, 1). Skalarprodukt: 2·1 + 0·1.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+			<div class="pruef" data-task="24b"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p class="live-task">Finde zwei Schichten, bei denen das Tauschen der Reihenfolge das Ergebnis
+					<b>nicht</b> ändert, aber A und B verschieden sind. Tausch einmal, um es zu prüfen.</p>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s25" data-n="25" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">25</span>
+				<div><small>Analysis · Jacobi-Matrix</small>
+					<h2>Aus der Nähe ist alles gerade</h2>
+				</div>
+			</div>
+			<p class="raetsel">Eine krumme Abbildung verbiegt das ganze Gitter. Gibt es trotzdem eine Matrix, die sagt, was
+				sie an einer Stelle tut?</p>
+			<p>Die Abbildung f verbiegt die Ebene. Zieh den roten Punkt herum. Das rote Feld ist das Bild eines kleinen
+				Quadrats um den Punkt, das blaue gestrichelte Parallelogramm ist die Vorhersage einer einzigen Matrix, der
+				Jacobi-Matrix J. Mach das Quadrat kleiner und sieh, wie beide zusammenfallen.</p>
+			<div class="werk">
+				<p class="werk-title">Lupe für Abbildungen <output id="jacOut"></output></p>
+				<canvas id="jacCv" class="plain" aria-label="Ein verbogenes Gitter. Ein roter Punkt lässt sich ziehen, darum das Bild eines kleinen Quadrats und seine lineare Näherung."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Größe des Quadrats <output id="jacEo">0,6</output></span><input type="range" id="jacE" min="0.05" max="1.2" step="0.05" value="0.6" /></label>
+				</div>
+				<p class="note" id="jacNote"></p>
+			</div>
+			<p>f(x, y) = (x + 0,25·y², y + 0,6·sin x) hat zwei Ausgänge und zwei Eingänge. Die <b>Jacobi-Matrix</b>
+				sammelt alle vier Ableitungen: Wie ändert sich jeder Ausgang, wenn ein Eingang ein bisschen wackelt? Im
+				Kleinen benimmt sich f genau wie diese Matrix. Ihre Determinante sagt, wie stark Flächen dort wachsen oder
+				schrumpfen. Backpropagation macht genau das Schicht für Schicht: Sie multipliziert Jacobi-Matrizen in einer
+				Kette, wie in Stufe 24, nur rückwärts. Werden die Faktoren immer kleiner als 1, verschwindet der Gradient,
+				werden sie größer, explodiert er.</p>
+			<div class="merke">Die Jacobi-Matrix ist die Ableitung einer Abbildung mit mehreren Ein- und Ausgängen: im Kleinen
+				die beste Matrix-Näherung. Ketten von Abbildungen werden zu Produkten von Jacobi-Matrizen.
+				<span class="formel">J = ( ∂f₁/∂x ∂f₁/∂y | ∂f₂/∂x ∂f₂/∂y )</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a1-analysis">KI-Netz A1 · Analysis</a> und
+				<a href="#s19">Stufe 19</a>, die Kettenregel im Rechengraph.</p>
+			<div class="pruef" data-task="25a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>g(x, y) = (x·y, x + y). Wie groß ist die Determinante der Jacobi-Matrix an der Stelle (2, 3)?</p>
+				<form data-answer="1" data-hint="J = (y x | 1 1). An der Stelle (2, 3): (3 2 | 1 1). Determinante: 3·1 − 2·1.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s26" data-n="26" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">26</span>
+				<div><small>Statistik · Erwartungswert, Varianz, Verteilungen</small>
+					<h2>Warum alles zur Glocke wird</h2>
+				</div>
+			</div>
+			<p class="raetsel">Ein Würfel ist flach verteilt: Jede Zahl gleich oft. Wirf zehn und zähl zusammen. Warum sieht
+				die Verteilung der Summe plötzlich aus wie eine Glocke?</p>
+			<p>Wähl, wie viele Würfel zusammengezählt werden, und wirf tausendmal. Die Balken zeigen, wie oft jede Summe
+				kam, die Linie die Normalverteilung mit demselben Erwartungswert und derselben Streuung. Probier auch einen
+				gezinkten Würfel.</p>
+			<div class="werk">
+				<p class="werk-title">Würfelmaschine <output id="cltOut"></output></p>
+				<canvas id="cltCv" class="plain" aria-label="Histogramm der Würfelsummen mit der passenden Glockenkurve."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Würfel pro Wurf <output id="cltNo">1</output></span><input type="range" id="cltN" min="1" max="20" value="1" /></label>
+				</div>
+				<div class="ctrls">
+					<button class="btn" type="button" data-clt="fair" aria-pressed="true">Fairer Würfel</button>
+					<button class="btn" type="button" data-clt="schief" aria-pressed="false">Gezinkt (oft 6)</button>
+					<button class="btn primary" type="button" id="cltGo">1000-mal werfen</button>
+				</div>
+				<p class="note" id="cltNote"></p>
+			</div>
+			<p>Der <b>Erwartungswert</b> ist der Schwerpunkt der Verteilung: Bei einem Würfel 3,5. Die <b>Varianz</b> misst,
+				wie weit die Werte im Mittel quadratisch vom Schwerpunkt entfernt liegen, die
+				<b>Standardabweichung</b> ist ihre Wurzel. Bei einer Summe unabhängiger Würfel addieren sich Erwartungswerte
+				und Varianzen. Die Streuung wächst also nur mit √n, der Mittelwert mit n. Teilst du durch n, schrumpft die
+				Streuung des Durchschnitts wie 1/√n. Genau darum braucht ein Eval-Vergleich viermal so viele Aufgaben für
+				ein halb so breites Fehlerband. Und der <b>zentrale Grenzwertsatz</b> sagt: Summen vieler unabhängiger
+				Zufälle werden zur Glocke, egal wie die einzelnen verteilt sind.</p>
+			<div class="merke">Erwartungswerte und Varianzen unabhängiger Größen addieren sich. Die Streuung einer Summe
+				wächst wie √n, die eines Durchschnitts schrumpft wie 1/√n.
+				<span class="formel">E[X+Y] = E[X] + E[Y] · Var[X+Y] = Var[X] + Var[Y]</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a9-statistik">KI-Netz A9 · Statistik bei Evals</a> mit Fehlerband
+				und Signifikanztest, und <a href="../ai/#a1-wahrscheinlichkeit">A1 · Wahrscheinlichkeit</a>.</p>
+			<div class="pruef" data-task="26a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Was ist der Erwartungswert der Summe von 10 fairen Würfeln?</p>
+				<form data-answer="35" data-hint="Ein Würfel: (1+2+3+4+5+6)/6 = 3,5. Erwartungswerte addieren sich.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+			<div class="pruef" data-task="26b"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Ein fairer Würfel hat die Varianz 35/12. Wie groß ist die Standardabweichung der Summe von 3 Würfeln? Eine
+					Nachkommastelle.</p>
+				<form data-answer="3" data-tol="0.06" data-hint="Varianzen addieren sich: 3 · 35/12 = 8,75. Davon die Wurzel.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
+		<section class="stufe" id="s27" data-n="27" data-group="Heft 4 · Mathe für KI">
+			<div class="stufe-head"><span class="nr">27</span>
+				<div><small>Klassisches ML · Overfitting, Regularisierung, Cross-Validation</small>
+					<h2>Auswendig lernen ist nicht verstehen</h2>
+				</div>
+			</div>
+			<p class="raetsel">Eine Kurve, die durch jeden einzelnen Messpunkt geht, hat null Fehler. Ist sie deshalb die
+				beste?</p>
+			<p>Zwölf Trainingspunkte (dunkel) stammen aus einer glatten Kurve plus Rauschen. Dazu gibt es Punkte, die das
+				Modell nie sieht (hell): die <b>Validierung</b>. Erhöh den Grad des Polynoms und beobachte rechts beide
+				Fehler. Dann zähm die wilden Kurven mit Regularisierung.</p>
+			<div class="werk">
+				<p class="werk-title">Kurvenschneider <output id="fitOut"></output></p>
+				<canvas id="fitCv" class="plain" aria-label="Links Datenpunkte mit angepasster Polynomkurve, rechts Trainings-, Validierungs- und Kreuzvalidierungsfehler über dem Grad."></canvas>
+				<div class="ctrls">
+					<label class="slider"><span>Grad des Polynoms <output id="fitDo">3</output></span><input type="range" id="fitD" min="0" max="11" value="3" /></label>
+					<label class="slider"><span>Regularisierung λ <output id="fitLo">0</output></span><input type="range" id="fitL" min="0" max="8" step="1" value="0" /></label>
+				</div>
+				<div class="ctrls">
+					<button class="btn" type="button" id="fitNeu">Neue Daten</button>
+				</div>
+				<p class="note" id="fitNote"></p>
+			</div>
+			<p>Ein Modell mit zu wenig Freiheit trifft das Muster nicht (<b>Underfitting</b>, hoher Bias). Eins mit zu viel
+				Freiheit lernt das Rauschen auswendig (<b>Overfitting</b>, hohe Varianz): Der Trainingsfehler sinkt immer
+				weiter, der Validierungsfehler steigt wieder. Das ist der <b>Bias-Variance-Tradeoff</b>.
+				<b>Regularisierung</b> (hier L2 wie Weight Decay) bestraft große Koeffizienten und glättet die Kurve.
+				Darum trennt man Daten in Training, Validierung und Test: Mit der Validierung wählst du Grad und λ, den Test
+				schaust du erst ganz am Ende an. Hast du wenig Daten, hilft <b>Cross-Validation</b>: Teil die
+				Trainingspunkte in vier Teile, trainier viermal auf drei Teilen und prüf auf dem vierten. Die gelbe Linie
+				zeigt, wie gut das den echten Validierungsfehler schätzt.</p>
+			<div class="merke">Nur Daten, die das Modell nie gesehen hat, sagen etwas über seine Leistung. Regularisierung
+				tauscht etwas Bias gegen viel weniger Varianz.
+				<span class="formel">Loss = Σ (y − ŷ)² + λ · Σ w²</span>
+			</div>
+			<p class="umsteigen">Umsteigen: <a href="../ai/#a1-klassisch">KI-Netz A1 · Klassisches ML</a>,
+				<a href="../ai/#a1-optimierung">A1 · Optimierung</a> mit Weight Decay, und
+				<a href="../ml/">20 ML-Algorithmen</a>.</p>
+			<div class="pruef" data-task="27a"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p>Ab welchem Grad kann ein Polynom ohne Regularisierung durch alle 12 Trainingspunkte gehen?</p>
+				<form data-answer="11" data-hint="Ein Polynom vom Grad d hat d + 1 Koeffizienten. Für 12 Punkte brauchst du 12.">
+					<input type="text" inputmode="decimal" aria-label="Antwort" autocomplete="off" />
+					<button class="btn primary">Prüfen</button>
+				</form>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+			<div class="pruef" data-task="27b"><span class="stamp">Gelöst</span>
+				<h3>Prüf dich</h3>
+				<p class="live-task">Stell den Grad auf <b>10 oder 11</b> und finde ein λ, bei dem der Validierungsfehler
+					höchstens 20 % über dem besten Wert ohne Regularisierung liegt.</p>
+				<p class="feedback" aria-live="polite"></p>
+			</div>
+		</section>
+
 		<section class="weiter" id="weiter">
 			<h2>Heft voll. Und jetzt?</h2>
 			<p>Du hast die Werkzeuge, mit denen Physik, Chemie und Informatik arbeiten. Hier kannst du sie gleich
@@ -1014,6 +1232,7 @@
 	<script src="./stufen-b.js"></script>
 	<script src="./stufen-c.js"></script>
 	<script src="./stufen-d.js"></script>
+	<script src="./stufen-e.js"></script>
 </body>
 
 </html>
