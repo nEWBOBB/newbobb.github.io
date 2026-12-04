@@ -1705,12 +1705,30 @@ body.has-pointer .cursor {
 		display: none;
 	}
 
+	.dock {
+		gap: 0;
+		padding: 5px 5px 5px 10px;
+	}
+
+	.logo {
+		margin-right: 2px;
+	}
+
+	.dock nav {
+		gap: 0;
+	}
+
 	.dock nav a {
-		padding: 9px 10px;
+		padding: 9px 8px;
+		font-size: 0.84rem;
 	}
 
 	.dock-search {
 		padding: 9px;
+	}
+
+	.hero .eyebrow {
+		letter-spacing: 0.08em;
 	}
 
 	.rules {
@@ -1724,6 +1742,21 @@ body.has-pointer .cursor {
 
 	.pal-foot {
 		display: none;
+	}
+}
+
+@media (max-width: 350px) {
+	/* Auf der Startseite führt das Logo nur zu sich selbst: Platz für Navigation und Suche. */
+	.logo {
+		display: none;
+	}
+
+	.dock {
+		padding-left: 5px;
+	}
+
+	.dock nav a {
+		padding: 9px 6px;
 	}
 }
 

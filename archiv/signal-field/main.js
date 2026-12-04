@@ -67,6 +67,9 @@ let energy = 1;
 let mouseX = 0;
 let mouseY = 0;
 let tick = 0;
+// Bewegung reduzieren: Teilchen ruhen, bis du selbst zeigst oder tippst.
+const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+let zeigerAktiv = false;
 
 function resizeCanvas() {
   const { width, height } = canvasEl.getBoundingClientRect();
@@ -82,8 +85,8 @@ function spawnParticles() {
     particles.push({
       x: Math.random() * canvasEl.clientWidth,
       y: Math.random() * canvasEl.clientHeight,
-      vx: (Math.random() - 0.5) * 0.9,
-      vy: (Math.random() - 0.5) * 0.9,
+      vx: ruhig.matches ? 0 : (Math.random() - 0.5) * 0.9,
+      vy: ruhig.matches ? 0 : (Math.random() - 0.5) * 0.9,
       size: 2 + Math.random() * 3,
       hue: 170 + Math.random() * 90
     });
@@ -95,20 +98,24 @@ function step() {
   const height = canvasEl.clientHeight;
   ctxEl.clearRect(0, 0, width, height);
 
-  tick += 0.01 * energy;
+  if (!ruhig.matches) tick += 0.01 * energy;
+  const ziehen = !ruhig.matches || zeigerAktiv;
+  const bremse = ruhig.matches ? 0.9 : 0.98;
 
   particles.forEach((p) => {
     const dx = mouseX - p.x;
     const dy = mouseY - p.y;
     const dist = Math.max(Math.hypot(dx, dy), 40);
     const pull = (120 / dist) * 0.006;
-    p.vx += dx * pull;
-    p.vy += dy * pull;
+    if (ziehen) {
+      p.vx += dx * pull;
+      p.vy += dy * pull;
+    }
 
     p.x += p.vx * energy;
     p.y += p.vy * energy;
-    p.vx *= 0.98;
-    p.vy *= 0.98;
+    p.vx *= bremse;
+    p.vy *= bremse;
 
     if (p.x < 0 || p.x > width) p.vx *= -1;
     if (p.y < 0 || p.y > height) p.vy *= -1;
@@ -130,6 +137,7 @@ function follow(event) {
   const rect = canvasEl.getBoundingClientRect();
   mouseX = event.clientX - rect.left;
   mouseY = event.clientY - rect.top;
+  zeigerAktiv = true;
 }
 
 document.addEventListener("pointermove", follow);
