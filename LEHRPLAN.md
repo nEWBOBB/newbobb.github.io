@@ -261,6 +261,66 @@ Hashtabelle und Baum zum Anfassen, Kompression, Betriebssystem, ein freies Steck
 
 ---
 
+## Sonderbereich: AI-Experte 🔨 · `/ai/`
+
+Kein elftes Fach der beiden Sprüche, sondern ein eigener Bereich: **die Landkarte aller Themen, die ein
+AI-Experte kennen sollte**, als interaktiver Liniennetzplan. Der Bereich verweist auf bestehende Seiten statt
+sie zu wiederholen: Mathe steht im Mathe-Heft (Heft 4, siehe unten), klassisches ML in `ml/`, die Einführung
+in `ki/` und `agenten/`. Das AI Learning Lab (`learning-lab/`) bleibt bewusst außen vor, auch wenn sich
+Themen überschneiden.
+
+- **Stil:** Liniennetzplan eines Nahverkehrs. Weißer Grund, dicke farbige Linien, Haltestellen als weiße
+  Kreise mit schwarzem Rand, Liniennummern als farbige Plaketten (A1 bis A14), vier Tarifzonen als
+  Hintergrundbänder (A Fundament, B Betrieb, C Bauen mit Agenten, D Verantwortung und Organisation).
+  Oben eine Abfahrtstafel als Punktmatrix mit der nächsten empfohlenen Station. Schrift Hanken Grotesk für
+  Beschilderung und Text, Space Mono für Tafel und Zahlen.
+- **Lernform:** *Fahrgastpass und Haltestellen.* Jede Station ist ein Unterthema. Antippen öffnet das
+  Haltestellenschild mit kurzer Erklärung, Merksatz, „Umsteigen“ (Querverweise) und, wo gebaut, einem
+  Werkzeug zum Anfassen. Bei jeder Station setzt du deinen Stand: **kenne ich · kann ich erklären · kann ich
+  anwenden**. Der Fahrgastpass zählt das pro Linie, die Stationen füllen sich (Viertel, halb, voll), alles in
+  `localStorage`. Die **Kernlinien 4, 7, 8, 9, 10 und 13** sind als Express markiert (dort zählt
+  „anwenden“), bei 1 bis 3 reicht „erklären“.
+
+| Linie | Thema | Zone | Werkzeuge (geplant · ✅ gebaut) |
+| --- | --- | --- | --- |
+| A1 | Mathematische & ML-Grundlagen | A | Umsteigen ins Mathe-Heft 4 und nach `ml/` |
+| A2 | Architektur von Sprachmodellen | A | BPE-Tokenizer live · Attention-Matrix mit Causal Mask |
+| A3 | Training | A | Chinchilla-Rechner · LoRA-Parameterrechner |
+| A4 | Inference & Betrieb (Kern) | B | Sampling-Pult (Temperature, Top-k, Top-p) · KV-Cache Prefill/Decode · VRAM-Rechner (Quantisierung, KV-Cache, Concurrency) |
+| A5 | Prompting & Context Engineering | B | Prompt-Caching-Baukasten (Reihenfolge der Blöcke, Cache-Treffer, Kosten) |
+| A6 | Retrieval & Wissen | B | Embedding-Karte mit Kosinus-Top-k · Chunking |
+| A7 | Agenten (Kern) | C | Agent-Loop-Simulator mit Kontextfüllstand und Kompaktierung |
+| A8 | AI-gestützte Softwareentwicklung (Kern) | C | geplant: Arbeitsweisen-Sortierer |
+| A9 | Evaluation (Kern) | C | pass@k-Rechner · Modellvergleich mit Konfidenzintervall |
+| A10 | Sicherheit (Kern) | D | Lethal-Trifecta-Schalter mit Prompt-Injection-Szenario |
+| A11 | Governance, Recht & Compliance | D | geplant: AI-Act-Risikoklassen-Sortierer |
+| A12 | Modell- und Anbieterlandschaft | D | geplant: Routing-Rechner Kosten gegen Qualität |
+| A13 | Organisation & Adoption (Kern) | D | geplant: Adoptionskurve mit Champions |
+| A14 | Forschung & Trends | D | geplant: Paper-Lesereihenfolge |
+
+Die vollständige Stationsliste jeder Linie steht als Daten in `ai/netz-daten.js` (Name, Erklärung, Merksatz,
+Umsteigen). Neue Werkzeuge: Funktion in `ai/werke-*.js` registrieren und in der Station mit `werk: "name"`
+verknüpfen.
+
+**Mathe-Heft 4 · Mathe für KI** (Stufen 16 bis 23 in `/math/`, Karopapier-Stil wie Heft 1 bis 3):
+
+| Nr. | Stufe | Werkzeug |
+| --- | --- | --- |
+| 16 | Skalarprodukt und Ähnlichkeit | Zwei Pfeile ziehen: Länge, Skalarprodukt, Kosinus |
+| 17 | Eigenvektoren | Einen Pfeil suchen, der seine Richtung behält |
+| 18 | SVD und Low-Rank | Ein Bild aus k Schichten zusammensetzen |
+| 19 | Kettenregel und Backpropagation | Rechengraph vorwärts und rückwärts |
+| 20 | Gradientenabstieg | Höhenlinien, Lernrate, SGD-Rauschen, Momentum und Adam |
+| 21 | Bayes | 1000 Menschen, ein Test: Häufigkeitsbild |
+| 22 | Maximum Likelihood | Münzwürfe, Likelihood-Kurve, Gipfel bei k/n |
+| 23 | Entropie und Cross-Entropy | Zwei Verteilungen formen: H, Cross-Entropy, KL, Perplexity |
+
+**Ausbau-Reihenfolge:** (1) Plan festhalten · (2) Mathe-Heft 4 · (3) Netzplan mit allen Stationen und
+Fahrgastpass · (4) Werkzeuge der Kernlinien · (5) Werkzeuge der übrigen Linien · (6) je Kernlinie eine
+Abschlussfahrt mit Prüffragen.
+
+---
+
 ## Reihenfolge
 
 Mathe zuerst, weil fast alles darauf aufbaut. Danach im Wechsel ein Leiter-Fach und ein Naval-Fach:
