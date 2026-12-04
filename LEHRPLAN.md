@@ -46,7 +46,8 @@ Status: ✅ fertig · 🔨 in Arbeit · ⬜ geplant
 | 14 | Integral | Fläche aus Rechtecken, Hauptsatz |
 | 15 | Vektoren und Matrizen | Basisvektoren ziehen, das ganze Gitter verformt sich |
 
-**Stand:** Alle 15 Stufen sind fertig (Oktober 2026). Ideen zum Ausbauen: ein „Heft 4“ mit komplexen Zahlen,
+**Stand:** Alle 15 Stufen sind fertig (Oktober 2026). Im Dezember 2026 kam **Heft 4 · Mathe für KI** dazu
+(Stufen 16 bis 23, siehe Sonderbereich AI-Experte), jetzt 23 Stufen. Ideen zum Ausbauen: ein „Heft 5“ mit komplexen Zahlen,
 Folgen und Reihen, Beweisen und Logik, Kombinatorik und Graphen, Differentialgleichungen; eine Wiederholungs-
 seite mit gemischten Aufgaben aus allen Stufen.
 
@@ -261,7 +262,7 @@ Hashtabelle und Baum zum Anfassen, Kompression, Betriebssystem, ein freies Steck
 
 ---
 
-## Sonderbereich: AI-Experte 🔨 · `/ai/`
+## Sonderbereich: AI-Experte ✅ · `/ai/`
 
 Kein elftes Fach der beiden Sprüche, sondern ein eigener Bereich: **die Landkarte aller Themen, die ein
 AI-Experte kennen sollte**, als interaktiver Liniennetzplan. Der Bereich verweist auf bestehende Seiten statt
@@ -283,19 +284,19 @@ Themen überschneiden.
 
 | Linie | Thema | Zone | Werkzeuge (geplant · ✅ gebaut) |
 | --- | --- | --- | --- |
-| A1 | Mathematische & ML-Grundlagen | A | Umsteigen ins Mathe-Heft 4 und nach `ml/` |
-| A2 | Architektur von Sprachmodellen | A | BPE-Tokenizer live · Attention-Matrix mit Causal Mask |
-| A3 | Training | A | Chinchilla-Rechner · LoRA-Parameterrechner |
-| A4 | Inference & Betrieb (Kern) | B | Sampling-Pult (Temperature, Top-k, Top-p) · KV-Cache Prefill/Decode · VRAM-Rechner (Quantisierung, KV-Cache, Concurrency) |
-| A5 | Prompting & Context Engineering | B | Prompt-Caching-Baukasten (Reihenfolge der Blöcke, Cache-Treffer, Kosten) |
-| A6 | Retrieval & Wissen | B | Embedding-Karte mit Kosinus-Top-k · Chunking |
-| A7 | Agenten (Kern) | C | Agent-Loop-Simulator mit Kontextfüllstand und Kompaktierung |
+| A1 | Mathematische & ML-Grundlagen | A | ✅ Aktivierungs-Kurven · Umsteigen ins Mathe-Heft 4 und nach `ml/` |
+| A2 | Architektur von Sprachmodellen | A | ✅ BPE-Werkbank · ✅ Attention-Matrix mit Causal Mask |
+| A3 | Training | A | ✅ Chinchilla-Rechner · ✅ LoRA-Rechner |
+| A4 | Inference & Betrieb (Kern) | B | ✅ Sampling-Pult · ✅ Prefill, Decode und KV-Cache · ✅ Gewichte runden (Quantisierung) · ✅ GPU-Speicher-Rechner |
+| A5 | Prompting & Context Engineering | B | ✅ Cache-Baukasten |
+| A6 | Retrieval & Wissen | B | ✅ Bedeutungs-Karte (Kosinus gegen Abstand) · geplant: Chunking |
+| A7 | Agenten (Kern) | C | ✅ Agent-Loop-Simulator mit Kontext, Kompaktierung, Budget und Fehlermeldungen |
 | A8 | AI-gestützte Softwareentwicklung (Kern) | C | geplant: Arbeitsweisen-Sortierer |
-| A9 | Evaluation (Kern) | C | pass@k-Rechner · Modellvergleich mit Konfidenzintervall |
-| A10 | Sicherheit (Kern) | D | Lethal-Trifecta-Schalter mit Prompt-Injection-Szenario |
+| A9 | Evaluation (Kern) | C | ✅ pass@k und pass^k · ✅ Modellvergleich mit Konfidenzband |
+| A10 | Sicherheit (Kern) | D | ✅ Lethal-Trifecta-Schaltpult |
 | A11 | Governance, Recht & Compliance | D | geplant: AI-Act-Risikoklassen-Sortierer |
 | A12 | Modell- und Anbieterlandschaft | D | geplant: Routing-Rechner Kosten gegen Qualität |
-| A13 | Organisation & Adoption (Kern) | D | geplant: Adoptionskurve mit Champions |
+| A13 | Organisation & Adoption (Kern) | D | ✅ Adoptions-Simulator (Bass-Diffusion) |
 | A14 | Forschung & Trends | D | geplant: Paper-Lesereihenfolge |
 
 Die vollständige Stationsliste jeder Linie steht als Daten in `ai/netz-daten.js` (Name, Erklärung, Merksatz,
@@ -315,9 +316,18 @@ verknüpfen.
 | 22 | Maximum Likelihood | Münzwürfe, Likelihood-Kurve, Gipfel bei k/n |
 | 23 | Entropie und Cross-Entropy | Zwei Verteilungen formen: H, Cross-Entropy, KL, Perplexity |
 
-**Ausbau-Reihenfolge:** (1) Plan festhalten · (2) Mathe-Heft 4 · (3) Netzplan mit allen Stationen und
-Fahrgastpass · (4) Werkzeuge der Kernlinien · (5) Werkzeuge der übrigen Linien · (6) je Kernlinie eine
-Abschlussfahrt mit Prüffragen.
+**Ausbau-Reihenfolge:** (1) Plan festhalten ✅ · (2) Mathe-Heft 4 ✅ · (3) Netzplan mit allen 95 Stationen und
+Fahrgastpass ✅ · (4) Werkzeuge der Kernlinien ✅ (bis auf A8) · (5) Werkzeuge der übrigen Linien, teilweise ✅ ·
+(6) je Kernlinie eine Abschlussfahrt mit Prüffragen ⬜.
+
+**Stand (Dezember 2026):** Netzplan mit 14 Linien und 95 Haltestellen, alle mit Stichworten aus der
+Themenliste, Erklärung, Merksatz und Umsteige-Verweisen. 16 Werkzeuge. Abfahrtstafel empfiehlt die nächsten
+Stationen (Kernlinien zuerst, Werkzeug-Stationen bevorzugt). Fahrgastpass mit Fortschritt pro Linie und Export
+als Markdown-Liste (Knopf „Stand als Text kopieren“). Deep Links: `/ai/#a4-performance` öffnet die Station direkt;
+das Mathe-Heft verlinkt so hinein. Auf dem Handy werden die Linien zu aufklappbaren Streckenbändern.
+**Offen:** Werkzeuge für A8 (Arbeitsweisen-Sortierer), A11 (AI-Act-Risikoklassen), A12 (Routing-Rechner), A14
+(Paper-Lesereihenfolge), A6 Chunking; Abschlussfahrten mit Prüffragen je Kernlinie; Inhalte wie Modellnamen,
+Preise und Fristen regelmäßig nachziehen.
 
 ---
 
@@ -341,7 +351,7 @@ vorhandene Experiment kann dabei als eine Stufe weiterleben.
 
 | Fach | Ordner | Was schon da ist | Status |
 | --- | --- | --- | --- |
-| Mathematik | `math/` | Mathe-Heft, 15 Stufen, eigener Stil | ✅ voller Kurs |
+| Mathematik | `math/` | Mathe-Heft, 23 Stufen in vier Heften (Heft 4: Mathe für KI), eigener Stil | ✅ voller Kurs |
 | Physik | `physics/` | Prüfstand, 16 Blätter mit Vorhersage, eigener Stil | ✅ voller Kurs |
 | Chemie | `chemistry/` | Der Baukasten, 16 Stufen zum Stecken, eigener Stil | ✅ voller Kurs |
 | Biologie | `biology/` | Räuber und Beute (Hasen und Füchse) | ⬜ Startseite |
@@ -367,6 +377,11 @@ Zuordnung zu den Fächern steht in `assets/fach.js` (`FACH_PROJEKTE`).
   Lernstoff: Module, Einstufung und Katalog liegen als Text in `content/` (Format in `content/README.md`),
   das Hands-on-Repo mit CI-Prüfung in `uebungs-repos/`. Neue Module brauchen nur eine Datei in
   `content/module/` und einen Eintrag in `content/katalog.json`.
+- **KI-Netz** `ai/`: Sonderbereich AI-Experte, Liniennetzplan mit 14 Linien und 95 Haltestellen. Dateien
+  `ai/netz-daten.js` (nur Inhalt), `netz.js` (Netzplan, Tafel, Dialog, Pass, Helfer `ui` für Werkzeuge),
+  `werke-a.js`, `werke-b.js` (Werkzeuge), `netz.css`. Ein Werkzeug ist `WERKE.name = { titel, bau(host, ui) }`;
+  `ui` liefert `reihe`, `regler`, `knopf`, `gruppe`, `zahlen`, `aus`, `leinwand`, `zeiger`, `takt`, `spaeter`
+  (Zeitgeber werden beim Schließen aufgeräumt). Speicher: `localStorage` `newbobb-ki-netz-v1`.
 - **Ereignishorizont** `ereignishorizont/`: ein Schwarzes Loch in WebGL, als Vertiefung bei Physik verlinkt.
 - **Archiv** `archiv/`: Audio-Visuals und Design-Experimente ohne Bezug zum Lehrplan. Jeder Ordner heißt wie
   seine Kachel im Hub: `visualizer-x/`, `audio-masterpiece/`, `audio-director/`, `audio-cosmos/`,
@@ -410,3 +425,5 @@ Zuordnung zu den Fächern steht in `assets/fach.js` (`FACH_PROJEKTE`).
 | Nov. 2026 | Die Platine Informatik, 17 Bausteine | Platinen-Stil, Dateien `computers/platine.css`, `platine.js` (Spielstand, Schalter, Regler, Aufträge, `steckbrett` mit Drähten und `tafel` als Wahrheitstafel), `stufen-a/b/c.js`. Ein Baustein ist ein Objekt mit `id`, `zone`, `name`, `kurz`, `frage`, `bau(api)`, `warum`, `merke`, `quiz` und optional `blatt`, `mehr`; `api.fertig(text)` öffnet Datenblatt und Prüfung, `api.spaeter`, `api.takt` und `api.raeume` räumen Zeitgeber beim Seitenwechsel auf. Die Seite nutzt `assets/fach.js` nicht mehr. Der kaputte Deploy-Workflow `pages.yml` ist gelöscht. |
 | Nov. 2026 | Der Baukasten Chemie, 16 Stufen | Plakat-Stil, Dateien `chemistry/baukasten.css`, `baukasten.js` (Spielstand, Kugeln `kugel`, `mol`, `ball`, Bedienteile `regler`, `wahl`, `zaehler`, `leinwand` und der `stecker` für Moleküle), `stufen-a/b/c.js`. Eine Stufe ist ein Objekt mit `g` (Abschnitt 1 bis 4), `titel`, `kachel`, `frage`, `bau(api)`, `warum`, `merke`, `quiz` und optional `formel`, `mehr`; `api.auftraege(texte, schluss)` liefert `ab(n)` zum Abhaken und ruft am Ende `api.fertig`, `api.tipp` stellt eine Vorhersage, `api.sag` schreibt die Rückmeldung, `api.takt` und `api.spaeter` räumen beim Seitenwechsel auf. Die Seite nutzt `assets/fach.js` nicht mehr, `chemistry.js` ist gelöscht. |
 | Dez. 2026 | Aufgeräumt: Archiv und eigene Schriften | Zwölf Experiment-Ordner (`audio*`, `visualizer*`, `ts`, `vierte`, `dritte`, `andereseite`) liegen jetzt unter `archiv/` und heißen wie ihre Kachel. Alte Adressen wie `/vierte/` gibt es nicht mehr. Alle Google-Fonts-Links sind ersetzt durch selbst gehostete Schriften in `assets/fonts/` (eine CSS-Datei pro Schrift, nur latin und latin-ext). Die Seite stellt damit keine Anfragen mehr an Google. |
+| Dez. 2026 | Mathe-Heft 4 · Mathe für KI | Stufen 16 bis 23 in `math/stufen-d.js`: Skalarprodukt, Eigenvektoren, SVD und Low-Rank (Jacobi-Verfahren im Browser), Rechengraph mit Backpropagation, Gradientenabstieg mit Momentum und Adam, Bayes mit 1000 Punkten, Maximum Likelihood mit Konfidenzband, Entropie und Cross-Entropy. Querverweise als `.umsteigen` ins KI-Netz. |
+| Dez. 2026 | KI-Netz `ai/`, Sonderbereich AI-Experte | Liniennetzplan-Stil (Hanken Grotesk, Space Mono, Abfahrtstafel als Punktmatrix). 14 Linien, 95 Haltestellen, 16 Werkzeuge, Fahrgastpass mit drei Stufen (kenne ich, erklären, anwenden) und Markdown-Export. Eigener Abschnitt im Hub mit Mini-Netzplan, Dock-Link, Archiv-Kachel. Das AI Learning Lab bleibt bewusst unverbunden. |

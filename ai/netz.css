@@ -1,0 +1,1393 @@
+/* KI-Netz: Liniennetzplan mit Abfahrtstafel, Haltestellenschild und Fahrgastpass */
+
+:root {
+	--papier: #f5f3ec;
+	--weiss: #ffffff;
+	--tinte: #141414;
+	--grau: #5b5b57;
+	--grau-hell: #d9d6cc;
+	--amber: #ffb230;
+	--zone-a: #ece7f7;
+	--zone-b: #f7ebe0;
+	--zone-c: #f6e6ee;
+	--zone-d: #e7ece4;
+	--sans: "Hanken Grotesk", system-ui, sans-serif;
+	--mono: "Space Mono", ui-monospace, monospace;
+	--rand: clamp(14px, 4vw, 48px);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+body {
+	margin: 0;
+	background: var(--papier);
+	color: var(--tinte);
+	font: 400 1rem/1.55 var(--sans);
+	overflow-x: hidden;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid #1f68c9;
+	outline-offset: 2px;
+}
+
+.skip {
+	position: absolute;
+	left: -9999px;
+}
+
+.skip:focus {
+	left: 12px;
+	top: 12px;
+	z-index: 50;
+	background: var(--tinte);
+	color: #fff;
+	padding: 8px 12px;
+}
+
+/* ---------- Kopf ---------- */
+
+.kopf {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px var(--rand);
+	background: var(--tinte);
+	color: #fff;
+}
+
+.heim,
+.kopf-link {
+	font: 600 0.92rem/1 var(--sans);
+	text-decoration: none;
+	color: #fff;
+}
+
+.kopf-link {
+	margin-left: auto;
+	padding: 7px 12px;
+	border: 1.5px solid rgba(255, 255, 255, 0.5);
+	border-radius: 999px;
+}
+
+.marke {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font: 700 1.05rem/1 var(--sans);
+	letter-spacing: 0.02em;
+}
+
+.marke b {
+	display: inline-grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+	background: #fff;
+	color: var(--tinte);
+	font-size: 0.85rem;
+}
+
+/* ---------- Auftakt ---------- */
+
+.auftakt {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	gap: clamp(20px, 4vw, 56px);
+	align-items: start;
+	padding: clamp(28px, 6vw, 72px) var(--rand) 24px;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.vorzeile {
+	margin: 0 0 8px;
+	font: 700 0.78rem/1.2 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--grau);
+}
+
+h1 {
+	margin: 0;
+	font: 700 clamp(2.3rem, 7vw, 4.6rem)/0.98 var(--sans);
+	letter-spacing: -0.03em;
+}
+
+h1 span {
+	display: block;
+	margin-top: 10px;
+	font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	color: var(--grau);
+}
+
+.lede {
+	max-width: 62ch;
+	margin: 18px 0 0;
+	font-size: 1.08rem;
+}
+
+.legende {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	margin: 22px 0 0;
+	padding: 0;
+	list-style: none;
+	font: 600 0.88rem/1.2 var(--sans);
+}
+
+.legende li {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.lg-dot {
+	--c: #444;
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 3px solid var(--tinte);
+	background: conic-gradient(var(--c) calc(var(--lvl) * 120deg), #fff 0);
+}
+
+.lg-werk {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px var(--tinte);
+}
+
+.lg-express,
+.express {
+	display: inline-block;
+	padding: 3px 6px;
+	font: 700 0.68rem/1 var(--mono);
+	letter-spacing: 0.06em;
+	color: var(--tinte);
+	background: var(--amber);
+	border-radius: 3px;
+}
+
+/* ---------- Abfahrtstafel ---------- */
+
+.tafel {
+	position: relative;
+	padding: 16px 16px 14px;
+	border-radius: 10px;
+	background: #0d0d0d;
+	color: var(--amber);
+	box-shadow: inset 0 0 0 2px #2b2b2b, 0 10px 30px rgba(0, 0, 0, 0.18);
+	overflow: hidden;
+}
+
+/* LED-Raster über der Schrift */
+.tafel::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(circle, transparent 0.9px, rgba(13, 13, 13, 0.55) 1.3px);
+	background-size: 3px 3px;
+}
+
+.tafel-kopf,
+.tafel-fuss {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0;
+	font: 700 0.85rem/1.2 var(--mono);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	text-shadow: 0 0 6px rgba(255, 178, 48, 0.55);
+}
+
+.tafel-fuss {
+	margin-top: 10px;
+	font-size: 0.7rem;
+	font-weight: 400;
+	color: #c98b25;
+}
+
+.tafel-liste {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px dashed #4a3a1c;
+}
+
+.tafel-liste li {
+	border-bottom: 1px dashed #4a3a1c;
+}
+
+.tafel-liste button {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	width: 100%;
+	padding: 10px 2px;
+	border: 0;
+	background: none;
+	color: var(--amber);
+	font: 700 1rem/1.2 var(--mono);
+	text-align: left;
+	text-shadow: 0 0 6px rgba(255, 178, 48, 0.6);
+	cursor: pointer;
+}
+
+.tafel-liste button:hover .t-ziel {
+	text-decoration: underline;
+}
+
+.t-linie {
+	display: inline-grid;
+	place-items: center;
+	height: 26px;
+	border-radius: 5px;
+	background: var(--c);
+	color: var(--fg);
+	font-size: 0.82rem;
+	text-shadow: none;
+}
+
+.t-ziel {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.t-gleis {
+	font-size: 0.72rem;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+/* ---------- Filter ---------- */
+
+.filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 10px var(--rand) 18px;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.filter button,
+.knopf {
+	min-height: 40px;
+	padding: 8px 14px;
+	border: 2px solid var(--tinte);
+	border-radius: 999px;
+	background: var(--weiss);
+	color: var(--tinte);
+	font: 600 0.92rem/1.1 var(--sans);
+	cursor: pointer;
+}
+
+.filter button[aria-pressed="true"] {
+	background: var(--tinte);
+	color: #fff;
+}
+
+.knopf.leise {
+	border-color: var(--grau-hell);
+	color: var(--grau);
+}
+
+/* ---------- Netz ---------- */
+
+.netz {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 var(--rand) 40px;
+}
+
+.zone {
+	position: relative;
+	margin: 0 0 18px;
+	padding: 16px 16px 6px 16px;
+	border-radius: 14px;
+	background: var(--zbg);
+}
+
+.zone-kopf {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	margin: 0 0 4px;
+}
+
+.zone-kopf b {
+	font: 700 0.78rem/1 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.zone-kopf span {
+	font-size: 0.9rem;
+	color: var(--grau);
+}
+
+.zone-buchstabe {
+	position: absolute;
+	right: 14px;
+	top: 4px;
+	font: 700 4.4rem/1 var(--sans);
+	color: rgba(20, 20, 20, 0.07);
+	pointer-events: none;
+}
+
+.linie {
+	--dicke: 8px;
+	display: grid;
+	grid-template-columns: 232px minmax(0, 1fr);
+	align-items: end;
+	gap: 12px;
+	padding: 4px 0;
+	transition: opacity 0.2s;
+}
+
+.linie.kern {
+	--dicke: 12px;
+}
+
+.linie.gedimmt {
+	opacity: 0.22;
+}
+
+.linie-kopf {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	padding: 0 0 4px;
+	border: 0;
+	background: none;
+	color: var(--tinte);
+	font: inherit;
+	text-align: left;
+}
+
+.plakette {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	min-width: 44px;
+	height: 32px;
+	padding: 0 6px;
+	border-radius: 7px;
+	background: var(--c);
+	color: var(--fg);
+	font: 700 1rem/1 var(--sans);
+}
+
+.linie-name {
+	display: grid;
+	gap: 3px;
+	min-width: 0;
+	font: 700 0.95rem/1.15 var(--sans);
+}
+
+.linie-name small {
+	font: 400 0.75rem/1.2 var(--mono);
+	color: var(--grau);
+}
+
+.linie-name .express {
+	justify-self: start;
+}
+
+.strecke {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	height: 128px;
+	padding: 0 128px 0 8px;
+	margin: 0;
+	list-style: none;
+}
+
+/* die farbige Linie */
+.strecke::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 112px;
+	bottom: calc(13px - var(--dicke) / 2);
+	height: var(--dicke);
+	border-radius: 99px;
+	background: var(--c);
+}
+
+.strecke li {
+	position: relative;
+	width: 0;
+	display: flex;
+	justify-content: center;
+}
+
+.halt-knopf {
+	position: relative;
+	flex: none;
+	display: block;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.punkt {
+	position: absolute;
+	inset: 3px;
+	border-radius: 50%;
+	border: 3.5px solid var(--tinte);
+	background: conic-gradient(var(--c) calc(var(--lvl) * 120deg), #fff 0);
+	transition: transform 0.15s;
+}
+
+.halt-knopf.mit-werk .punkt {
+	inset: 1px;
+	box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px var(--tinte);
+}
+
+.halt-knopf:hover .punkt,
+.halt-knopf:focus-visible .punkt {
+	transform: scale(1.25);
+}
+
+.beschriftung {
+	position: absolute;
+	left: 14px;
+	bottom: 30px;
+	width: max-content;
+	max-width: 200px;
+	font: 600 0.84rem/1.15 var(--sans);
+	text-align: left;
+	transform: rotate(-38deg);
+	transform-origin: left bottom;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	pointer-events: none;
+}
+
+.halt-knopf:hover .beschriftung,
+.halt-knopf:focus-visible .beschriftung {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+.halt-knopf.erreicht .beschriftung {
+	color: #2c2c2a;
+}
+
+.halt-knopf .stufe-text {
+	display: none;
+}
+
+.linie.filter-werk .halt-knopf:not(.mit-werk),
+.linie.filter-offen .halt-knopf.erreicht {
+	opacity: 0.25;
+}
+
+/* Handy: Linien als aufklappbare Streckenbänder */
+@media (max-width: 819px) {
+	.linie {
+		grid-template-columns: minmax(0, 1fr);
+		align-items: stretch;
+		gap: 0;
+		padding: 6px 0;
+		border-top: 1px solid rgba(20, 20, 20, 0.1);
+	}
+
+	.linie:first-of-type {
+		border-top: 0;
+	}
+
+	.linie-kopf {
+		width: 100%;
+		min-height: 48px;
+		padding: 4px 0;
+		cursor: pointer;
+	}
+
+	.linie-kopf::after {
+		content: "+";
+		margin-left: auto;
+		font: 700 1.4rem/1 var(--mono);
+	}
+
+	.linie.offen .linie-kopf::after {
+		content: "−";
+	}
+
+	.strecke {
+		display: none;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: stretch;
+		height: auto;
+		padding: 6px 0 10px;
+	}
+
+	.linie.offen .strecke {
+		display: flex;
+	}
+
+	.strecke::before {
+		left: calc(22px - var(--dicke) / 2);
+		right: auto;
+		top: 18px;
+		bottom: 22px;
+		width: var(--dicke);
+		height: auto;
+	}
+
+	.strecke li {
+		width: auto;
+		justify-content: flex-start;
+	}
+
+	.halt-knopf {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		height: auto;
+		min-height: 44px;
+		padding: 4px 0 4px 9px;
+		text-align: left;
+	}
+
+	.punkt {
+		position: relative;
+		inset: auto;
+		flex: none;
+		width: 26px;
+		height: 26px;
+	}
+
+	.halt-knopf.mit-werk .punkt {
+		inset: auto;
+	}
+
+	.beschriftung {
+		position: static;
+		max-width: none;
+		transform: none;
+		white-space: normal;
+		font-size: 0.98rem;
+	}
+
+	.halt-knopf .stufe-text {
+		display: inline;
+		margin-left: auto;
+		padding-left: 8px;
+		font: 400 0.72rem/1.2 var(--mono);
+		color: var(--grau);
+		white-space: nowrap;
+	}
+}
+
+/* ---------- Fahrgastpass ---------- */
+
+.pass {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: clamp(20px, 4vw, 48px);
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 20px var(--rand) 56px;
+	scroll-margin-top: 60px;
+}
+
+.pass-karte {
+	position: relative;
+	padding: 22px;
+	border-radius: 14px;
+	background: var(--weiss);
+	border: 2px solid var(--tinte);
+	box-shadow: 6px 6px 0 var(--tinte);
+}
+
+/* Lochung des Fahrscheins */
+.pass-karte::before {
+	content: "";
+	position: absolute;
+	top: 18px;
+	right: 18px;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	border: 2px dashed var(--grau-hell);
+}
+
+.pass h2 {
+	margin: 0;
+	font: 700 1.6rem/1.1 var(--sans);
+}
+
+.pass-zahl {
+	margin: 8px 0 0;
+	font: 700 3rem/1 var(--mono);
+	letter-spacing: -0.04em;
+}
+
+.pass-sub {
+	margin: 4px 0 0;
+	font: 400 0.85rem/1.4 var(--mono);
+	color: var(--grau);
+}
+
+.pass-linien {
+	display: grid;
+	gap: 6px;
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pass-linien li {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr) 46px;
+	gap: 10px;
+	align-items: center;
+	font-size: 0.86rem;
+}
+
+.pass-linien .plakette {
+	min-width: 0;
+	height: 24px;
+	font-size: 0.78rem;
+}
+
+.pass-balken {
+	position: relative;
+	height: 10px;
+	border-radius: 99px;
+	background: #ecebe5;
+	overflow: hidden;
+}
+
+.pass-balken i {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--w);
+	background: var(--c);
+	border-radius: 99px;
+}
+
+.pass-linien span {
+	font: 700 0.8rem/1 var(--mono);
+	text-align: right;
+}
+
+.pass-knoepfe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 18px;
+}
+
+.pass-hinweis {
+	margin: 12px 0 0;
+	font-size: 0.86rem;
+	color: var(--grau);
+}
+
+.pass-umstieg {
+	align-self: start;
+	padding: 20px 22px;
+	border-radius: 14px;
+	border: 2px dashed var(--grau-hell);
+}
+
+.pass-umstieg h2 {
+	font-size: 1.25rem;
+	margin-bottom: 8px;
+}
+
+.pass-umstieg a {
+	font-weight: 700;
+}
+
+.fuss {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	justify-content: space-between;
+	padding: 20px var(--rand) 36px;
+	border-top: 1px solid var(--grau-hell);
+	font-size: 0.85rem;
+	color: var(--grau);
+}
+
+/* ---------- Haltestelle (Dialog) ---------- */
+
+.halt {
+	width: min(720px, 100vw);
+	max-width: 100vw;
+	height: 100dvh;
+	max-height: 100dvh;
+	margin: 0 0 0 auto;
+	padding: 0;
+	border: 0;
+	background: var(--papier);
+	color: var(--tinte);
+	box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
+}
+
+.halt[open] {
+	animation: rein 0.22s ease-out;
+}
+
+@keyframes rein {
+	from {
+		transform: translateX(40px);
+		opacity: 0;
+	}
+}
+
+.halt::backdrop {
+	background: rgba(20, 20, 20, 0.45);
+}
+
+.halt-innen {
+	padding: 0 0 40px;
+}
+
+.schild {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px 16px;
+	background: var(--tinte);
+	color: #fff;
+	border-bottom: 6px solid var(--c);
+}
+
+.schild h2 {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	font: 700 clamp(1.3rem, 4.5vw, 1.8rem)/1.1 var(--sans);
+	overflow-wrap: anywhere;
+}
+
+.schild-zu {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border: 2px solid rgba(255, 255, 255, 0.6);
+	border-radius: 50%;
+	background: none;
+	color: #fff;
+	font: 400 1.6rem/1 var(--sans);
+	cursor: pointer;
+}
+
+.halt-teil {
+	padding: 0 clamp(16px, 4vw, 28px);
+}
+
+.halt-meta {
+	margin: 14px 0 0;
+	font: 400 0.8rem/1.4 var(--mono);
+	color: var(--grau);
+}
+
+/* Mini-Streckenband der Linie */
+.band {
+	display: flex;
+	align-items: center;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+.band li {
+	position: relative;
+	flex: 1 0 34px;
+	display: flex;
+	justify-content: center;
+}
+
+.band li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 6px;
+	margin-top: -3px;
+	background: var(--c);
+}
+
+.band li:first-child::before {
+	left: 50%;
+}
+
+.band li:last-child::before {
+	right: 50%;
+}
+
+.band button {
+	position: relative;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.band button i {
+	position: absolute;
+	inset: 8px;
+	border-radius: 50%;
+	border: 3px solid var(--tinte);
+	background: conic-gradient(var(--c) calc(var(--lvl) * 120deg), #fff 0);
+}
+
+.band button[aria-current="true"] i {
+	inset: 3px;
+	border-width: 4px;
+	box-shadow: 0 0 0 3px var(--papier), 0 0 0 5px var(--c);
+}
+
+.begriffe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.begriffe li {
+	padding: 4px 9px;
+	border-radius: 5px;
+	background: var(--weiss);
+	border: 1.5px solid var(--grau-hell);
+	font: 600 0.82rem/1.25 var(--sans);
+}
+
+.halt-text p {
+	margin: 16px 0 0;
+	font-size: 1.02rem;
+	max-width: 66ch;
+}
+
+.merke {
+	margin: 18px 0 0;
+	padding: 12px 14px;
+	border-left: 6px solid var(--c);
+	background: var(--weiss);
+	font-weight: 600;
+}
+
+.merke::before {
+	content: "Merke";
+	display: block;
+	margin-bottom: 2px;
+	font: 700 0.72rem/1.2 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--grau);
+}
+
+.halt h3 {
+	margin: 26px 0 8px;
+	font: 700 0.78rem/1.2 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--grau);
+}
+
+.stand {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.stand button {
+	display: grid;
+	justify-items: center;
+	gap: 6px;
+	min-height: 64px;
+	padding: 8px 4px;
+	border: 2px solid var(--tinte);
+	border-radius: 10px;
+	background: var(--weiss);
+	color: var(--tinte);
+	font: 600 0.85rem/1.15 var(--sans);
+	cursor: pointer;
+}
+
+.stand button i {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 3px solid var(--tinte);
+	background: conic-gradient(var(--c) calc(var(--lvl) * 120deg), #fff 0);
+}
+
+.stand button[aria-pressed="true"] {
+	background: var(--tinte);
+	color: #fff;
+}
+
+.stand button[aria-pressed="true"] i {
+	border-color: #fff;
+}
+
+.stand-hinweis {
+	margin: 8px 0 0;
+	font-size: 0.85rem;
+	color: var(--grau);
+}
+
+.umsteigen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.umsteigen a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 40px;
+	padding: 6px 12px 6px 6px;
+	border-radius: 999px;
+	border: 2px solid var(--tinte);
+	background: var(--weiss);
+	font: 600 0.86rem/1.2 var(--sans);
+	text-decoration: none;
+}
+
+.umsteigen a.extern {
+	padding-left: 12px;
+	border-style: dashed;
+}
+
+.umsteigen .plakette {
+	min-width: 34px;
+	height: 26px;
+	font-size: 0.78rem;
+}
+
+.weiterfahrt {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 26px;
+}
+
+.weiterfahrt button {
+	max-width: 48%;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.weiterfahrt button:last-child {
+	margin-left: auto;
+	text-align: right;
+}
+
+/* ---------- Werkzeuge ---------- */
+
+.werk {
+	margin: 22px 0 0;
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--weiss);
+	border: 2px solid var(--tinte);
+	border-top: 8px solid var(--c);
+}
+
+.werk-titel {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	margin: 0 0 10px;
+	font: 700 1.05rem/1.2 var(--sans);
+}
+
+.werk-titel span {
+	font: 400 0.75rem/1.4 var(--mono);
+	color: var(--grau);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.werk p {
+	margin: 8px 0 0;
+}
+
+.werk canvas {
+	display: block;
+	width: 100%;
+	border-radius: 8px;
+	background: #faf9f5;
+	touch-action: none;
+}
+
+.w-reihe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.w-regler {
+	display: grid;
+	gap: 2px;
+	flex: 1 1 170px;
+	min-width: 0;
+	font-size: 0.88rem;
+}
+
+.w-regler span {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.w-regler output {
+	font: 700 0.85rem/1.4 var(--mono);
+}
+
+.w-regler input {
+	width: 100%;
+	min-height: 28px;
+	accent-color: var(--tinte);
+}
+
+.w-knopf {
+	min-height: 40px;
+	padding: 7px 12px;
+	border: 2px solid var(--tinte);
+	border-radius: 8px;
+	background: var(--weiss);
+	color: var(--tinte);
+	font: 600 0.88rem/1.15 var(--sans);
+	cursor: pointer;
+}
+
+.w-knopf[aria-pressed="true"],
+.w-knopf.voll {
+	background: var(--tinte);
+	color: #fff;
+}
+
+.w-knopf:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.w-aus {
+	margin: 10px 0 0;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: #f2f0e8;
+	font: 400 0.86rem/1.5 var(--mono);
+	overflow-wrap: anywhere;
+}
+
+.w-aus b {
+	font-weight: 700;
+}
+
+.w-text,
+.w-eingabe {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 10px;
+	border: 2px solid var(--tinte);
+	border-radius: 8px;
+	font: 400 0.95rem/1.4 var(--mono);
+	background: #fff;
+	color: var(--tinte);
+}
+
+.w-zahlen {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.w-zahl {
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: #f2f0e8;
+}
+
+.w-zahl small {
+	display: block;
+	font: 400 0.72rem/1.3 var(--mono);
+	color: var(--grau);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.w-zahl b {
+	font: 700 1.15rem/1.2 var(--mono);
+}
+
+.w-zahl.warn b {
+	color: #b3261e;
+}
+
+/* Tokens im BPE-Werkzeug */
+.tokens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 10px;
+}
+
+.tokens span {
+	padding: 3px 5px;
+	border-radius: 4px;
+	font: 400 0.92rem/1.3 var(--mono);
+	white-space: pre;
+}
+
+/* Kacheln (Prompt-Cache, Agent-Loop, Trifecta) */
+.kacheln {
+	display: grid;
+	gap: 6px;
+	margin-top: 10px;
+	padding: 0;
+	list-style: none;
+}
+
+.kachel {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 2px solid var(--tinte);
+	background: #fff;
+	font-size: 0.9rem;
+}
+
+.kachel.treffer {
+	background: #e3f2e6;
+	border-color: #23863f;
+}
+
+.kachel.fehl {
+	background: #fbe6e3;
+	border-color: #b3261e;
+}
+
+.kachel small {
+	font: 400 0.75rem/1.3 var(--mono);
+	color: var(--grau);
+}
+
+.kachel .w-knopf {
+	min-height: 34px;
+	padding: 4px 9px;
+}
+
+.schalter-reihe {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.schalter {
+	display: grid;
+	gap: 4px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 2px solid var(--tinte);
+	background: #fff;
+	color: var(--tinte);
+	text-align: left;
+	font: 600 0.92rem/1.25 var(--sans);
+	cursor: pointer;
+}
+
+.schalter small {
+	font: 400 0.78rem/1.35 var(--sans);
+	color: var(--grau);
+}
+
+.schalter[aria-pressed="true"] {
+	background: #fbe6e3;
+	border-color: #b3261e;
+}
+
+.schalter[aria-pressed="true"]::before {
+	content: "AN";
+	justify-self: start;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: #b3261e;
+	color: #fff;
+	font: 700 0.68rem/1.2 var(--mono);
+}
+
+.schalter[aria-pressed="false"]::before {
+	content: "AUS";
+	justify-self: start;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: var(--grau-hell);
+	font: 700 0.68rem/1.2 var(--mono);
+}
+
+/* Agent-Protokoll */
+.protokoll {
+	display: grid;
+	gap: 6px;
+	max-height: 340px;
+	margin-top: 10px;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.protokoll li {
+	padding: 7px 10px;
+	border-radius: 7px;
+	font: 400 0.82rem/1.45 var(--mono);
+	background: #f2f0e8;
+	overflow-wrap: anywhere;
+}
+
+.protokoll li b {
+	display: inline-block;
+	min-width: 76px;
+}
+
+.protokoll .p-denken {
+	background: #eef1fb;
+}
+
+.protokoll .p-tool {
+	background: #fff4dc;
+}
+
+.protokoll .p-ergebnis {
+	background: #e9f5ec;
+}
+
+.protokoll .p-system {
+	background: #f6e6ee;
+}
+
+.fuellstand {
+	position: relative;
+	height: 16px;
+	margin-top: 10px;
+	border-radius: 99px;
+	background: #ecebe5;
+	overflow: hidden;
+}
+
+.fuellstand i {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--w);
+	background: var(--fc, var(--c));
+	transition: width 0.3s;
+}
+
+.fuellstand b {
+	position: absolute;
+	left: 80%;
+	top: 0;
+	bottom: 0;
+	border-left: 2px dashed var(--tinte);
+}
+
+/* ---------- Schmal ---------- */
+
+@media (max-width: 899px) {
+	.auftakt,
+	.pass {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 480px) {
+	.kopf-link {
+		padding: 6px 10px;
+		font-size: 0.82rem;
+	}
+
+	.tafel-liste button {
+		grid-template-columns: 40px minmax(0, 1fr);
+		font-size: 0.92rem;
+	}
+
+	.t-gleis {
+		display: none;
+	}
+
+	.stand button {
+		font-size: 0.78rem;
+	}
+
+	.zone {
+		padding: 12px 10px 4px;
+	}
+}
