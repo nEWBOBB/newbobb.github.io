@@ -27,9 +27,11 @@ Designstil und neuer Lernform. Nach jedem Ausbau Status, Bestand und Bauprotokol
 
 - Inhalt zuerst: Jede Visualisierung soll den echten Mechanismus zeigen und wirklich etwas erklären.
 - Läuft auf dem Handy (ab 360 px Breite, kein waagerechtes Scrollen) und mit Touch.
-- Keine Build-Schritte nötig: reines HTML, CSS und JavaScript. Externe Skripte nur mit fester Versionsnummer.
+- Keine Build-Schritte nötig: reines HTML, CSS und JavaScript. Bibliotheken liegen mit fester Versionsnummer im
+  Repo (`assets/vendor/<name>-<version>/`), nicht auf einem CDN.
 - Schriften selbst hosten (`assets/fonts/<schrift>.css`), keine Google-Fonts-Links. Experimente ohne Bezug zum
   Lehrplan kommen nach `archiv/<name-der-kachel>/`.
-- Barrierearm: lesbare Kontraste, Tastaturbedienung, `prefers-reduced-motion` respektieren.
+- Barrierearm: lesbare Kontraste, Tastaturbedienung, `prefers-reduced-motion` respektieren (ohne eigene Regel:
+  `assets/ruhig.css` einbinden; Canvas-Schleifen, die von allein laufen, im Leerlauf anhalten).
 - Ein Rückweg zum Hub (`../`) und ein Eintrag im Hub `index.html`.
 - Vor dem Abschluss im Browser testen (Playwright ist vorinstalliert): keine Konsolenfehler, Screenshots prüfen.
