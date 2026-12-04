@@ -686,7 +686,7 @@ h1 span {
 
 .pass-linien li {
 	display: grid;
-	grid-template-columns: 44px minmax(0, 1fr) 46px;
+	grid-template-columns: 44px minmax(0, 1fr) 46px 34px;
 	gap: 10px;
 	align-items: center;
 	font-size: 0.86rem;
@@ -1039,6 +1039,219 @@ h1 span {
 .weiterfahrt button:last-child {
 	margin-left: auto;
 	text-align: right;
+}
+
+/* ---------- Prüffrage & Abschlussfahrt ---------- */
+
+.pruef {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+.pruef legend {
+	float: left;
+	width: 100%;
+	margin-bottom: 6px;
+	font-weight: 700;
+	font-size: 1.02rem;
+	line-height: 1.4;
+}
+
+.pruef legend small {
+	display: block;
+	font: 700 0.75rem/1.3 var(--mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--grau);
+}
+
+.pruef button {
+	position: relative;
+	min-height: 46px;
+	padding: 10px 12px 10px 40px;
+	border: 2px solid var(--tinte);
+	border-radius: 10px;
+	background: var(--weiss);
+	color: var(--tinte);
+	font: 500 0.95rem/1.35 var(--sans);
+	text-align: left;
+	cursor: pointer;
+}
+
+.pruef button::before {
+	content: "";
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	width: 16px;
+	height: 16px;
+	margin-top: -8px;
+	border-radius: 50%;
+	border: 2.5px solid var(--tinte);
+	background: #fff;
+}
+
+.pruef button:not(:disabled):hover {
+	background: #f1efe7;
+}
+
+.pruef button:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.pruef button.richtig,
+.pruef button.falsch {
+	opacity: 1;
+}
+
+.pruef button.richtig {
+	border-color: #1d6b36;
+	background: #e3f3e7;
+}
+
+.pruef button.richtig::before {
+	content: "✓";
+	display: grid;
+	place-items: center;
+	border-color: #1d6b36;
+	background: #1d6b36;
+	color: #fff;
+	font: 700 0.65rem/1 var(--sans);
+}
+
+.pruef button.falsch {
+	border-color: #a3271c;
+	background: #fbe6e3;
+	text-decoration: line-through;
+	text-decoration-thickness: 1.5px;
+}
+
+.pruef button.falsch::before {
+	border-color: #a3271c;
+	background: #a3271c;
+}
+
+.pruef-warum:empty {
+	display: none;
+}
+
+.pruef-warum {
+	margin: 4px 0 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #efede5;
+	font-size: 0.95rem;
+}
+
+.pruef.ok .pruef-warum {
+	background: #e3f3e7;
+}
+
+.haken {
+	margin-left: 6px;
+	color: #1d6b36;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.abschluss-tipp {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 22px 0 0;
+	padding-top: 16px;
+	border-top: 2px dashed var(--grau-hell);
+	font-size: 0.88rem;
+	color: var(--grau);
+}
+
+.fahrt-band span {
+	position: relative;
+	display: block;
+	width: 22px;
+	height: 22px;
+}
+
+.fahrt-band li {
+	flex-basis: 22px;
+}
+
+.fahrt-band span i {
+	position: absolute;
+	inset: 4px;
+	border-radius: 50%;
+	border: 3px solid var(--tinte);
+	background: #fff;
+}
+
+.fahrt-band .vorbei i {
+	background: var(--c);
+}
+
+.fahrt-band .jetzt i {
+	inset: 0;
+	box-shadow: 0 0 0 2px var(--papier), 0 0 0 4px var(--c);
+}
+
+.fahrt-band + .pruef,
+.fahrt-ergebnis {
+	margin-top: 22px;
+}
+
+.fahrt-ergebnis {
+	position: relative;
+	padding: 20px 16px;
+	border: 2px solid var(--tinte);
+	border-radius: 12px;
+	background: var(--weiss);
+}
+
+.fahrt-zahl {
+	margin: 0;
+	font: 700 clamp(2.4rem, 9vw, 3.4rem)/1 var(--mono);
+}
+
+.fahrt-stempel {
+	position: absolute;
+	right: 14px;
+	top: 14px;
+	margin: 0;
+	padding: 6px 10px;
+	border: 3px solid #8a8780;
+	border-radius: 8px;
+	color: #6e6b64;
+	font: 700 0.85rem/1 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	transform: rotate(-8deg);
+}
+
+.bestanden .fahrt-stempel {
+	border-color: var(--c);
+	color: var(--c);
+}
+
+.pass-fahrt {
+	width: 34px;
+	height: 28px;
+	padding: 0;
+	border: 2px solid var(--tinte);
+	border-radius: 6px;
+	background: var(--weiss);
+	color: var(--tinte);
+	font: 700 0.72rem/1 var(--mono);
+	cursor: pointer;
+}
+
+.pass-fahrt.gestempelt {
+	background: var(--tinte);
+	color: #fff;
 }
 
 /* ---------- Werkzeuge ---------- */

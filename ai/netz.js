@@ -10,16 +10,20 @@
 	// ---------- Speicher ----------
 	let stand = {};
 	let offen = new Set();
+	let quiz = {}; // id -> true, wenn die Prüffrage richtig beantwortet wurde
+	let stempel = {}; // Linie -> bestes Ergebnis der Abschlussfahrt (0..1)
 	try {
 		const d = JSON.parse(localStorage.getItem(KEY) || "{}");
 		stand = d.stand || {};
 		offen = new Set(d.offen || []);
+		quiz = d.quiz || {};
+		stempel = d.stempel || {};
 	} catch {
 		/* ohne Speicher geht es auch */
 	}
 	const save = () => {
 		try {
-			localStorage.setItem(KEY, JSON.stringify({ stand, offen: [...offen] }));
+			localStorage.setItem(KEY, JSON.stringify({ stand, offen: [...offen], quiz, stempel }));
 		} catch {
 			/* egal */
 		}
@@ -48,6 +52,44 @@
 		return (s === "-0" ? "0" : s).replace(".", ",").replace("-", "−");
 	};
 	const tausend = (x) => Math.round(x).toLocaleString("de-DE");
+	const F = window.FRAGEN || {};
+	const BESTANDEN = 0.8;
+	// Antworten fest, aber je Frage anders gemischt, damit die richtige nicht immer an derselben Stelle steht
+	function frage(id) {
+		const f = F[id];
+		if (!f) return null;
+		let h = 0;
+		for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+		const ordnung = f[1].map((_, i) => i);
+		for (let i = ordnung.length - 1; i > 0; i--) {
+			h = (h * 1103515245 + 12345) >>> 0;
+			const j = h % (i + 1);
+			[ordnung[i], ordnung[j]] = [ordnung[j], ordnung[i]];
+		}
+		return { text: f[0], antworten: ordnung.map((i) => f[1][i]), richtig: ordnung.indexOf(f[2]), warum: f[3] };
+	}
+	const fragenHTML = (id, name) => {
+		const q = frage(id);
+		if (!q) return "";
+		return `<fieldset class="pruef" data-pruef="${id}"><legend>${name ? `<small>${esc(name)}</small>` : ""}${esc(q.text)}</legend>${q.antworten
+			.map((a, i) => `<button type="button" data-antwort="${i}">${esc(a)}</button>`)
+			.join("")}<p class="pruef-warum" aria-live="polite"></p></fieldset>`;
+	};
+	// wertet eine Antwort aus, sperrt die Knöpfe; gibt true/false zurück
+	function werteAus(box, i) {
+		const q = frage(box.dataset.pruef);
+		if (box.dataset.fertig) return null;
+		box.dataset.fertig = "1";
+		const ok = i === q.richtig;
+		box.querySelectorAll("[data-antwort]").forEach((b, j) => {
+			b.disabled = true;
+			if (j === q.richtig) b.classList.add("richtig");
+			else if (j === i) b.classList.add("falsch");
+		});
+		box.classList.add(ok ? "ok" : "nein");
+		box.querySelector(".pruef-warum").textContent = `${ok ? "Richtig." : "Nicht ganz."} ${q.warum}`;
+		return ok;
+	}
 
 	// ---------- Netzplan ----------
 	const netz = document.getElementById("netz");
@@ -144,6 +186,10 @@
 				.join("")
 			: '<li><button type="button" disabled><span></span><span class="t-ziel">Netz komplett befahren</span></button></li>';
 	}
+	document.getElementById("passLinien").addEventListener("click", (e) => {
+		const f = e.target.closest("[data-fahrt]");
+		if (f) starteFahrt(f.dataset.fahrt);
+	});
 	document.getElementById("tafel").addEventListener("click", (e) => {
 		const h = e.target.closest("[data-halt]");
 		if (h) oeffne(h.dataset.halt);
@@ -166,19 +212,24 @@
 			});
 		});
 		document.getElementById("passZahl").textContent = `${Math.round((erreicht / gesamt) * 100)} %`;
-		document.getElementById("passSub").textContent = `${zaehl[1]} kenne ich · ${zaehl[2]} erklären · ${zaehl[3]} anwenden · ${zaehl[0]} offen`;
+		const nQuiz = Object.keys(quiz).filter((id) => index.has(id)).length;
+		const nStempel = N.linien.filter((l) => (stempel[l.id] ?? 0) >= BESTANDEN).length;
+		document.getElementById("passSub").textContent = `${zaehl[1]} kenne ich · ${zaehl[2]} erklären · ${zaehl[3]} anwenden · ${zaehl[0]} offen · ${nQuiz} von ${index.size} Prüffragen richtig · ${nStempel} von ${N.linien.length} Linien gestempelt`;
 		document.getElementById("passLinien").innerHTML = N.linien
 			.map((l) => {
 				const p = Math.round(linienFortschritt(l) * 100);
-				return `<li>${plakette(l)}<div class="pass-balken" style="${farbStil(l)};--w:${p}%" role="img" aria-label="A${l.nr} ${esc(l.name)}: ${p} %"><i></i></div><span>${p} %</span></li>`;
+				const b = stempel[l.id];
+				const ok = (b ?? 0) >= BESTANDEN;
+				return `<li>${plakette(l)}<div class="pass-balken" style="${farbStil(l)};--w:${p}%" role="img" aria-label="A${l.nr} ${esc(l.name)}: ${p} %"><i></i></div><span>${p} %</span><button type="button" class="pass-fahrt${ok ? " gestempelt" : ""}" data-fahrt="${l.id}" title="Abschlussfahrt A${l.nr}" aria-label="Abschlussfahrt A${l.nr} ${esc(l.name)}${b != null ? `, bestes Ergebnis ${Math.round(b * 100)} %` : ""}">${ok ? "✓" : b != null ? `${Math.round(b * 100)}%` : "▶"}</button></li>`;
 			})
 			.join("");
 	}
 	function alsText() {
 		const zeilen = ["# KI-Netz: mein Stand", ""];
 		N.linien.forEach((l) => {
-			zeilen.push(`## A${l.nr} ${l.name}${l.kern ? " (Kernlinie)" : ""} · ${Math.round(linienFortschritt(l) * 100)} %`);
-			l.stationen.forEach((s) => zeilen.push(`- [${lvl(s.id) >= ziel(l) ? "x" : " "}] ${s.name}: ${STUFEN[lvl(s.id)]}`));
+			const b = stempel[l.id];
+			zeilen.push(`## A${l.nr} ${l.name}${l.kern ? " (Kernlinie)" : ""} · ${Math.round(linienFortschritt(l) * 100)} %${b != null ? ` · Abschlussfahrt ${Math.round(b * 100)} %` : ""}`);
+			l.stationen.forEach((s) => zeilen.push(`- [${lvl(s.id) >= ziel(l) ? "x" : " "}] ${s.name}: ${STUFEN[lvl(s.id)]}${quiz[s.id] ? " · Prüffrage ✓" : ""}`));
 			zeilen.push("");
 		});
 		return zeilen.join("\n");
@@ -212,6 +263,8 @@
 			return;
 		}
 		stand = {};
+		quiz = {};
+		stempel = {};
 		save();
 		alles();
 		resetScharf = false;
@@ -404,6 +457,7 @@
 		if (!dlg.open) zurueckFokus = document.activeElement;
 		werkAufr?.();
 		werkAufr = null;
+		fahrt = null;
 		aktuell = id;
 		const { s, l, i } = t;
 		const v = lvl(id);
@@ -421,6 +475,7 @@
 				<div class="halt-text">${s.text.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
 				<p class="merke">${esc(s.merke)}</p>
 				<div data-werk-host></div>
+				${F[id] ? `<h3>Prüffrage${quiz[id] ? ' <span class="haken">✓ schon richtig beantwortet</span>' : ""}</h3>${fragenHTML(id)}` : ""}
 				<h3>Dein Stand</h3>
 				<div class="stand" role="group" aria-label="Wie gut kannst du ${esc(s.name)}?">${[1, 2, 3]
 					.map((k) => `<button type="button" data-stand="${k}" aria-pressed="${v === k}"><i style="--lvl:${k}"></i>${STUFEN[k]}</button>`)
@@ -431,6 +486,7 @@
 					${vor ? `<button type="button" class="knopf" data-halt="${vor.id}">← ${esc(vor.name)}</button>` : "<span></span>"}
 					${nach ? `<button type="button" class="knopf" data-halt="${nach.id}">${esc(nach.name)} →</button>` : '<button type="button" class="knopf" data-zu>Endstation · zurück zum Netz</button>'}
 				</div>
+				<p class="abschluss-tipp">${stempelText(l)} <button type="button" class="knopf leise" data-fahrt="${l.id}">Abschlussfahrt A${l.nr} starten</button></p>
 			</div>`;
 		if (s.werk && window.WERKE[s.werk]) {
 			const W = window.WERKE[s.werk];
@@ -454,10 +510,75 @@
 		if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
 	}
 
+	// ---------- Abschlussfahrt: alle Prüffragen einer Linie hintereinander ----------
+	let fahrt = null;
+	function stempelText(l) {
+		const b = stempel[l.id];
+		if (b == null) return `Alle ${l.stationen.length} Prüffragen der Linie am Stück, ab ${Math.round(BESTANDEN * 100)} % gibt es den Stempel.`;
+		return b >= BESTANDEN ? `Gestempelt: bestes Ergebnis ${Math.round(b * 100)} %.` : `Bestes Ergebnis bisher ${Math.round(b * 100)} %. Ab ${Math.round(BESTANDEN * 100)} % gibt es den Stempel.`;
+	}
+	function starteFahrt(lid) {
+		const l = N.linien.find((x) => x.id === lid);
+		if (!l) return;
+		if (!dlg.open) zurueckFokus = document.activeElement;
+		werkAufr?.();
+		werkAufr = null;
+		aktuell = null;
+		fahrt = { l, ids: l.stationen.map((s) => s.id).filter((id) => F[id]), pos: -1, richtig: 0 };
+		dlg.setAttribute("style", farbStil(l));
+		if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+		fahrtSchritt();
+		if (!dlg.open) dlg.showModal();
+	}
+	function fahrtSchritt() {
+		const { l, ids } = fahrt;
+		fahrt.pos++;
+		const kopf = `<div class="schild">${plakette(l)}<h2 id="haltName">Abschlussfahrt A${l.nr}</h2><button type="button" class="schild-zu" data-zu aria-label="Schließen">×</button></div>`;
+		const band = `<ol class="band fahrt-band" aria-hidden="true">${ids.map((id, i) => `<li><span class="${i < fahrt.pos ? "vorbei" : i === fahrt.pos ? "jetzt" : ""}"><i></i></span></li>`).join("")}</ol>`;
+		if (fahrt.pos < ids.length) {
+			const id = ids[fahrt.pos];
+			innen.innerHTML = `${kopf}<div class="halt-teil">
+				<p class="halt-meta">${esc(l.name)} · Frage ${fahrt.pos + 1} von ${ids.length} · ${fahrt.richtig} richtig</p>${band}
+				${fragenHTML(id, index.get(id).s.name)}
+				<div class="weiterfahrt"><span></span><button type="button" class="knopf" data-fahrt-weiter hidden>${fahrt.pos + 1 < ids.length ? "Nächste Haltestelle →" : "Zur Auswertung →"}</button></div>
+			</div>`;
+		} else {
+			const quote = fahrt.richtig / ids.length;
+			const vorher = stempel[l.id] ?? -1;
+			if (quote > vorher) stempel[l.id] = quote;
+			save();
+			zeichnePass();
+			const ok = quote >= BESTANDEN;
+			innen.innerHTML = `${kopf}<div class="halt-teil">${band}
+				<div class="fahrt-ergebnis${ok ? " bestanden" : ""}">
+					<p class="fahrt-stempel" aria-hidden="true">${ok ? "Entwertet ✓" : "Nochmal"}</p>
+					<p class="fahrt-zahl">${fahrt.richtig} / ${ids.length}</p>
+					<p>${ok ? `Bestanden. Die Linie A${l.nr} trägt jetzt einen Stempel in deinem Pass.` : `Ab ${Math.ceil(BESTANDEN * ids.length)} richtigen gibt es den Stempel. Lies die Haltestellen, bei denen du danebenlagst, und fahr nochmal.`} Der Stempel ersetzt nicht deine eigene Einschätzung: Ob du ein Thema anwenden kannst, zeigt erst echte Arbeit.</p>
+				</div>
+				<div class="weiterfahrt"><button type="button" class="knopf" data-fahrt="${l.id}">Nochmal fahren</button><button type="button" class="knopf" data-halt="${l.stationen[0].id}">Zur ersten Haltestelle</button></div>
+			</div>`;
+			fahrt = null;
+		}
+		dlg.scrollTop = 0;
+		innen.querySelector("[data-antwort], .weiterfahrt .knopf")?.focus({ preventScroll: true });
+	}
+	function fahrtAntwort(id, ok) {
+		if (ok) {
+			fahrt.richtig++;
+			if (!quiz[id]) quiz[id] = true;
+		}
+		save();
+		const w = innen.querySelector("[data-fahrt-weiter]");
+		w.hidden = false;
+		w.focus({ preventScroll: true });
+		innen.querySelector(".halt-meta").textContent = `${fahrt.l.name} · Frage ${fahrt.pos + 1} von ${fahrt.ids.length} · ${fahrt.richtig} richtig`;
+	}
+
 	function schliesse() {
 		if (dlg.open) dlg.close();
 	}
 	dlg.addEventListener("close", () => {
+		fahrt = null;
 		werkAufr?.();
 		werkAufr = null;
 		aktuell = null;
@@ -468,6 +589,22 @@
 	dlg.addEventListener("click", (e) => {
 		if (e.target === dlg) return schliesse();
 		if (e.target.closest("[data-zu]")) return schliesse();
+		const an = e.target.closest("[data-antwort]");
+		if (an) {
+			const box = an.closest("[data-pruef]");
+			const ok = werteAus(box, Number(an.dataset.antwort));
+			if (ok === null) return;
+			if (fahrt) return fahrtAntwort(box.dataset.pruef, ok);
+			if (ok && !quiz[box.dataset.pruef]) {
+				quiz[box.dataset.pruef] = true;
+				save();
+				zeichnePass();
+			}
+			return;
+		}
+		const fa = e.target.closest("[data-fahrt]");
+		if (fa) return starteFahrt(fa.dataset.fahrt);
+		if (e.target.closest("[data-fahrt-weiter]")) return fahrtSchritt();
 		const st = e.target.closest("[data-stand]");
 		if (st) {
 			const k = Number(st.dataset.stand);
