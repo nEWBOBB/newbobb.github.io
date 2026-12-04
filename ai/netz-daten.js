@@ -69,6 +69,7 @@ window.NETZ = {
 						"Die Lernrate ist der wichtigste Regler. Üblich ist ein Warmup am Anfang, danach ein langsames Absenken, oft als Kosinus-Kurve.",
 					],
 					merke: "Zu große Lernrate explodiert, zu kleine kriecht. Warmup und Schedule machen das Training stabil.",
+					werk: "lrplan",
 					um: [{ href: "../math/#s20", text: "Mathe 20 · Gradientenabstieg" }],
 				},
 				{
@@ -147,6 +148,7 @@ window.NETZ = {
 						"Um jeden Teil führt eine Residual Connection: Der Eingang wird zum Ergebnis addiert. So gibt es einen durchgehenden „Datenbus“, den jede Schicht nur ergänzt, und Gradienten kommen auch durch sehr tiefe Netze. Pre-Norm normalisiert vor jedem Teil statt danach und trainiert stabiler, heute der Standard.",
 					],
 					merke: "Attention mischt zwischen Tokens, Feed-Forward rechnet pro Token, Residuals halten alles zusammen.",
+					werk: "normierung",
 					um: ["a2-attention", "a1-netze", "a14-interpretability"],
 				},
 				{
@@ -169,6 +171,7 @@ window.NETZ = {
 						"Folge für den Betrieb: Rechenaufwand und Tempo richten sich nach den aktiven Parametern, der Speicherbedarf aber nach den totalen. Load Balancing sorgt beim Training dafür, dass nicht alle Tokens zum selben Experten rennen.",
 					],
 					merke: "MoE rechnet wie ein kleines Modell, braucht aber Speicher wie ein großes.",
+					werk: "moe",
 					um: ["a4-hardware", "a4-kapazitaet"],
 				},
 				{
@@ -511,6 +514,7 @@ window.NETZ = {
 						"Hybrid Search kombiniert Vektorsuche mit klassischer Stichwortsuche (BM25), die bei Namen, Nummern und Fachbegriffen besser ist. Ein Reranker sortiert die Kandidaten danach genauer. Query Rewriting formuliert die Nutzerfrage vorher zu einer guten Suchanfrage um. Metadaten erlauben Filter nach Quelle, Datum oder Berechtigung.",
 					],
 					merke: "Erst breit suchen (Vektor + Stichwort), dann genau sortieren (Reranker), dann antworten.",
+					werk: "hybrid",
 					um: ["a6-embeddings", "a6-advanced", "a10-angriffe"],
 				},
 				{
@@ -522,6 +526,7 @@ window.NETZ = {
 						"Agentic RAG überlässt dem Modell die Suche: Es formuliert Anfragen, liest Ergebnisse und sucht weiter. Das hilft bei Multi-Hop-Fragen, bei denen eine Antwort von einer vorherigen abhängt.",
 					],
 					merke: "Kontext an jeden Chunk, Graphen für Zusammenhänge, Agenten für mehrstufige Fragen.",
+					werk: "chunking",
 					um: ["a7-grundprinzipien", "a6-abwaegung"],
 				},
 				{
@@ -741,6 +746,7 @@ window.NETZ = {
 						"Code von Agenten zu reviewen ist anstrengend, weil er plausibel aussieht. Typische Risiken: zu viel Code für das Problem, doppelte Logik, Tests, die das Falsche prüfen, stille Annahmen. Wer schneller Code erzeugt als prüft, häuft technische Schulden an. Kleine Pull Requests sind wichtiger denn je.",
 					],
 					merke: "Plausibel ist nicht korrekt. Kleine Änderungen, klare Absicht, Tests, die etwas bedeuten.",
+					werk: "reviewstau",
 					um: ["a8-grenzen", "a13-messung"],
 				},
 				{
@@ -938,6 +944,7 @@ window.NETZ = {
 						"Die DSGVO gilt unverändert, sobald personenbezogene Daten verarbeitet werden. Beim Urheberrecht an generiertem Code ist vieles ungeklärt: Rein maschinell Erzeugtes ist oft nicht geschützt, und es bleibt das Risiko, dass Ausgaben fremdem Code zu sehr ähneln.",
 					],
 					merke: "AI Act nach Risiko, DSGVO bei Personendaten, Urheberrecht bei Code im Blick behalten.",
+					werk: "risiko",
 					um: ["a11-datenschutz", "a11-lizenzen"],
 				},
 				{
@@ -1035,6 +1042,7 @@ window.NETZ = {
 						"Modell-Routing schickt jede Anfrage an das günstigste Modell, das sie gut genug löst. Ob es gut genug ist, entscheidet deine Eval, nicht der Benchmark.",
 					],
 					merke: "Pro Aufgabe das kleinste Modell, das deine Eval besteht.",
+					werk: "routing",
 					um: ["a9-eigene", "a4-gateways"],
 				},
 				{
@@ -1165,6 +1173,7 @@ window.NETZ = {
 						"Kritische Fragen: Womit wird verglichen (schwache Baselines)? Wie viele Durchläufe, gibt es Fehlerbalken? Könnten die Testdaten im Training gewesen sein? Gilt das Ergebnis auch für größere Modelle und echte Aufgaben?",
 					],
 					merke: "Abstract, dann Ergebnisse, dann Methode. Baseline, Fehlerbalken und Contamination prüfen.",
+					werk: "paper",
 					um: ["a9-statistik", "a9-benchmarks"],
 				},
 				{

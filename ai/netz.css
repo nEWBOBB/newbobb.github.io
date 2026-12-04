@@ -1615,3 +1615,188 @@ h1 span {
 		padding: 12px 10px 4px;
 	}
 }
+
+/* ---------- Werkzeuge Teil C ---------- */
+.w-fuss {
+	margin: 10px 0 0;
+	font-size: 0.8rem;
+	color: var(--grau);
+}
+
+.such-spalten {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.such-spalte p {
+	margin: 0 0 6px;
+	font: 700 0.75rem/1.3 var(--mono);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--grau);
+}
+
+.such-spalte ol {
+	display: grid;
+	gap: 5px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: platz;
+}
+
+.such-spalte li {
+	counter-increment: platz;
+	padding: 6px 8px;
+	border-radius: 7px;
+	border: 1.5px solid var(--grau-hell);
+	background: #fff;
+	font-size: 0.82rem;
+	line-height: 1.35;
+}
+
+.such-spalte li::before {
+	content: counter(platz) ". ";
+	font: 700 0.8rem/1 var(--mono);
+}
+
+.such-spalte li b {
+	float: right;
+	margin-left: 6px;
+	font: 700 0.75rem/1.3 var(--mono);
+	color: var(--grau);
+}
+
+.such-spalte li.such-leer::before {
+	content: "";
+}
+
+.such-gut,
+.chunks li.such-gut {
+	border-color: #23863f !important;
+	background: #e3f2e6 !important;
+}
+
+.chunks {
+	display: grid;
+	gap: 6px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: chunk;
+}
+
+.chunks li {
+	counter-increment: chunk;
+	position: relative;
+	padding: 8px 10px 8px 34px;
+	border-radius: 8px;
+	border: 2px solid var(--grau-hell);
+	background: #fff;
+	font: 400 0.86rem/1.45 var(--mono);
+	overflow-wrap: anywhere;
+}
+
+.chunks li::before {
+	content: counter(chunk);
+	position: absolute;
+	left: 9px;
+	top: 8px;
+	font-weight: 700;
+	color: var(--grau);
+}
+
+.chunks li small {
+	display: block;
+	color: #1f68c9;
+	font-size: 0.78rem;
+}
+
+.chunks li.chunk-halb {
+	border-color: #d9822b;
+	border-style: dashed;
+}
+
+.chunks mark {
+	background: #ffe08a;
+	color: inherit;
+}
+
+.fall {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.fall-wahl {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.fall-wahl .w-knopf {
+	min-height: 36px;
+	padding: 5px 10px;
+	font-size: 0.82rem;
+}
+
+.fall-wahl .w-knopf:disabled {
+	opacity: 0.45;
+}
+
+.fall-wahl .w-knopf[aria-pressed="true"]:disabled {
+	opacity: 1;
+}
+
+.fall-warum {
+	color: var(--tinte) !important;
+}
+
+.paper-text {
+	margin-top: 10px;
+	padding: 14px;
+	border-radius: 8px;
+	background: #faf9f5;
+	border: 1.5px solid var(--grau-hell);
+	line-height: 1.7;
+}
+
+.paper-satz {
+	display: inline;
+	padding: 1px 2px;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: var(--tinte);
+	font: 400 0.95rem/1.7 var(--sans);
+	text-align: left;
+	cursor: pointer;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+.paper-satz:hover {
+	background: #efede5;
+}
+
+.paper-satz[aria-pressed="true"] {
+	background: #ffe08a;
+}
+
+.paper-satz:disabled {
+	cursor: default;
+}
+
+.paper-satz.p-treffer {
+	background: #fbd5cf;
+	text-decoration: underline 2px #b3261e;
+}
+
+.paper-satz.p-verpasst {
+	text-decoration: underline wavy 1.5px #b3261e;
+}
+
+.paper-satz.p-falsch {
+	background: #e2dfd6;
+	text-decoration: line-through;
+}
