@@ -1800,3 +1800,13 @@ h1 span {
 	background: #e2dfd6;
 	text-decoration: line-through;
 }
+
+.anmerkung-zeile {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 22px 0 0;
+	font-size: 0.85rem;
+	color: var(--grau);
+}
