@@ -486,6 +486,7 @@
 					${vor ? `<button type="button" class="knopf" data-halt="${vor.id}">← ${esc(vor.name)}</button>` : "<span></span>"}
 					${nach ? `<button type="button" class="knopf" data-halt="${nach.id}">${esc(nach.name)} →</button>` : '<button type="button" class="knopf" data-zu>Endstation · zurück zum Netz</button>'}
 				</div>
+				<p class="anmerkung-zeile"><button type="button" class="knopf leise" data-anmerkung>Anmerkung zu dieser Haltestelle</button> Etwas unklar oder falsch? Daraus wird ein Issue im Repository.</p>
 				<p class="abschluss-tipp">${stempelText(l)} <button type="button" class="knopf leise" data-fahrt="${l.id}">Abschlussfahrt A${l.nr} starten</button></p>
 			</div>`;
 		if (s.werk && window.WERKE[s.werk]) {
@@ -541,6 +542,7 @@
 				<p class="halt-meta">${esc(l.name)} · Frage ${fahrt.pos + 1} von ${ids.length} · ${fahrt.richtig} richtig</p>${band}
 				${fragenHTML(id, index.get(id).s.name)}
 				<div class="weiterfahrt"><span></span><button type="button" class="knopf" data-fahrt-weiter hidden>${fahrt.pos + 1 < ids.length ? "Nächste Haltestelle →" : "Zur Auswertung →"}</button></div>
+				<p class="anmerkung-zeile"><button type="button" class="knopf leise" data-anmerkung>Anmerkung zu dieser Frage</button></p>
 			</div>`;
 		} else {
 			const quote = fahrt.richtig / ids.length;
@@ -602,6 +604,7 @@
 			}
 			return;
 		}
+		if (e.target.closest("[data-anmerkung]")) return window.ANMERKUNG?.oeffne(stelleText());
 		const fa = e.target.closest("[data-fahrt]");
 		if (fa) return starteFahrt(fa.dataset.fahrt);
 		if (e.target.closest("[data-fahrt-weiter]")) return fahrtSchritt();
@@ -654,6 +657,17 @@
 		zeichnePass();
 	}
 
+	// Stelle für den Anmerkungs-Knopf (assets/anmerkung.js)
+	function stelleText() {
+		if (fahrt) {
+			const id = fahrt.ids[fahrt.pos];
+			return `Abschlussfahrt A${fahrt.l.nr} · Prüffrage zu ${index.get(id)?.s.name || ""} (${id})`;
+		}
+		const t = aktuell && index.get(aktuell);
+		if (t) return `A${t.l.nr} ${t.l.name} · ${t.s.name} (${t.s.id})`;
+		return null;
+	}
+	window.ANMERKUNG_KONTEXT = stelleText;
 	window.KINETZ = { oeffne };
 	document.addEventListener("DOMContentLoaded", () => {
 		alles();

@@ -34,4 +34,8 @@ Designstil und neuer Lernform. Nach jedem Ausbau Status, Bestand und Bauprotokol
 - Barrierearm: lesbare Kontraste, Tastaturbedienung, `prefers-reduced-motion` respektieren (ohne eigene Regel:
   `assets/ruhig.css` einbinden; Canvas-Schleifen, die von allein laufen, im Leerlauf anhalten).
 - Ein Rückweg zum Hub (`../`) und ein Eintrag im Hub `index.html`.
+- Der Anmerkungs-Knopf auf jeder Seite: `<script src="../assets/anmerkung.js" defer></script>` vor `</body>`. Er
+  öffnet ein vorausgefülltes GitHub-Issue (Vorlage `.github/ISSUE_TEMPLATE/anmerkung.yml`, Label `feedback`).
+  Seiten mit eigenen Dialogen oder Zuständen können `window.ANMERKUNG_KONTEXT = () => "Stelle"` setzen und
+  `window.ANMERKUNG.oeffne("Stelle")` aus einem eigenen Knopf aufrufen (Beispiel: `ai/netz.js`).
 - Vor dem Abschluss im Browser testen (Playwright ist vorinstalliert): keine Konsolenfehler, Screenshots prüfen.

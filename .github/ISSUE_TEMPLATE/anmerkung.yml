@@ -1,0 +1,39 @@
+name: Anmerkung zu einer Seite
+description: Etwas ist unklar, falsch oder fehlt? Meist kommst du über den Knopf „Anmerkung“ unten rechts auf jeder Seite hierher.
+title: "[Anmerkung] "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: art
+    attributes:
+      label: Was ist dir aufgefallen?
+      options:
+        - Inhalt unklar oder zu knapp
+        - Fehler im Inhalt
+        - Idee oder Wunsch
+        - Technik oder Darstellung
+    validations:
+      required: true
+  - type: input
+    id: seite
+    attributes:
+      label: Seite
+      description: Link zur Seite, möglichst mit Anker zur Stelle.
+      placeholder: https://newbobb.github.io/ai/#a1-netze
+  - type: input
+    id: stelle
+    attributes:
+      label: Stelle
+      description: Abschnitt, Stufe oder Haltestelle.
+  - type: textarea
+    id: text
+    attributes:
+      label: Anmerkung
+      description: Was genau? Gern mit Vorschlag, wie es besser wäre.
+    validations:
+      required: true
+  - type: input
+    id: umgebung
+    attributes:
+      label: Umgebung
+      description: Datum, Fenstergröße, Touch oder Maus. Füllt der Knopf automatisch aus.
